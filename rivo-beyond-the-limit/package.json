@@ -1,0 +1,24 @@
+{
+  "name": "rivo-beyond-the-limit",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render RivoBeyondTheLimit out/rivo-beyond-the-limit.mp4",
+    "render:clean": "remotion render RivoBeyondTheLimitClean out/rivo-beyond-the-limit-sin-textos.mp4",
+    "audio": "python3 scripts/generate_audio.py",
+    "assets": "python3 scripts/prepare_assets.py"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@remotion/cli": "^4.0.549",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
