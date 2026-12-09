@@ -7,7 +7,11 @@
     "render": "remotion render RivoBeyondTheLimit out/rivo-beyond-the-limit.mp4",
     "render:clean": "remotion render RivoBeyondTheLimitClean out/rivo-beyond-the-limit-sin-textos.mp4",
     "audio": "python3 scripts/generate_audio.py",
-    "assets": "python3 scripts/prepare_assets.py"
+    "assets": "python3 scripts/prepare_assets.py",
+    "render:reel": "remotion render RivoUnDiaConRivo out/rivo-un-dia-con-rivo.mp4",
+    "render:reel-clean": "remotion render RivoUnDiaConRivoClean out/rivo-un-dia-con-rivo-sin-textos.mp4",
+    "audio:reel": "python3 scripts/generate_audio_reel.py",
+    "footage": "bash scripts/prepare_footage.sh"
   },
   "dependencies": {
     "@fontsource/anton": "^5.3.1",

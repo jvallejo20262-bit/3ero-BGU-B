@@ -2,7 +2,15 @@
 
 Video publicitario vertical (1080 × 1920, 30 fps, 35 s) hecho con Remotion + React + TypeScript.
 
-## Videos listos
+## ⭐ Reel principal: "UN DÍA CON RIVO" (32 s, 9:16)
+Muestra que PACHA y KALLPA te acompañan en todo tu día: ciudad → trabajo → aire libre → entrenamiento → descanso.
+- `out/rivo-un-dia-con-rivo.mp4` → reel con textos.
+- `out/rivo-un-dia-con-rivo-sin-textos.mp4` → versión limpia.
+- Código: `src/reel/` · Música: `scripts/generate_audio_reel.py` · Videos 9:16: `scripts/prepare_footage.sh`
+- Exportar de nuevo: `npm run render:reel` y `npm run render:reel-clean`
+- Cambiar horas, frases o productos de cada momento: `src/reel/timeline.ts`
+
+## Video anterior: "Beyond the Limit"
 - `out/rivo-beyond-the-limit.mp4` → versión final con textos.
 - `out/rivo-beyond-the-limit-sin-textos.mp4` → versión limpia (solo logo y productos) para adaptar.
 

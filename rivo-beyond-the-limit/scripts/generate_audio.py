@@ -149,8 +149,19 @@ add(tension * seg([0, 1, 3.6, 4.0, 35], [0, 0.015, 0.03, 0, 0]), 0, 1.0)
 
 for s0, inh in [(0.25, True), (1.35, False), (2.25, True), (3.15, False)]:
     add(breath(1.0, inh), s0, 0.22, pan=-0.1)
-for k, s0 in enumerate([0.9, 1.45, 2.0, 2.5, 2.95, 3.35, 3.7]):
-    add(step(), s0, 0.35 + 0.05 * k, pan=0.25 if k % 2 else -0.25)
+# latido del atleta en posición de salida (se acelera)
+for k, s0 in enumerate([0.5, 1.25, 1.95, 2.55, 3.05]):
+    add(step(), s0, 0.32 + 0.05 * k)
+    add(step(), s0 + 0.2, 0.18 + 0.03 * k)
+# explosión de salida (frame 96–116)
+add(whoosh(0.6, 0.45), 3.15, pan=0.3)
+add(step(), 3.3, 0.7, pan=-0.2)
+add(step(), 3.62, 0.6, pan=0.2)
+# pisadas sincronizadas con la animación de la escena 2
+for s0 in [4.42, 5.11, 7.96, 8.67]:
+    add(step(), s0, 0.55, pan=0.15)
+# sentadilla: golpe seco al iniciar la subida explosiva
+add(impact(0.35, 1.2), 6.5 + (0.68 - 0.12) / 0.78)
 add(riser(1.4, 0.35), 2.6)
 
 # 4 s: entra el pulso
