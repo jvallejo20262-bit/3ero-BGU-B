@@ -14,6 +14,11 @@ npm run build     # versión de producción en dist/
 npm run preview   # ver la versión de producción
 ```
 
+## Versión en un solo archivo HTML
+
+`NEXORA.html` contiene todo el sitio (código, estilos y tipografías) en un solo archivo: se abre con doble clic, sin instalar nada.
+Para volver a generarlo después de un cambio: `npm run build:html` y copia `dist-html/index.html`.
+
 ## Formulario de contacto
 
 El formulario **no simula envíos**. Mientras no exista un backend, muestra un aviso claro de que el mensaje no se envió.
