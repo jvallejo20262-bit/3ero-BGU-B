@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { NAV_LINKS, SLOGAN } from '../data/content'
+import { CTA_TALK, NAV_LINKS, SLOGAN } from '../data/content'
 import { EASE_OUT } from '../animations/motion'
 import { scrollToId, setScrollLocked } from '../lib/scroll'
 import { Logo } from './brand/Logo'
@@ -73,12 +73,12 @@ export function Navbar() {
               : 'border-b border-transparent bg-transparent'
           }`}
         >
-          <nav aria-label="Main" className="container-x flex h-[72px] items-center justify-between">
+          <nav aria-label="Principal" className="container-x flex h-[72px] items-center justify-between">
             <a
               href="#home"
               onClick={(e) => { e.preventDefault(); go('home') }}
               className="relative z-10 -m-2 rounded p-2 text-[22px] sm:text-[26px]"
-              aria-label="NEXORA — back to top"
+              aria-label="NEXORA — volver al inicio"
             >
               <Logo />
             </a>
@@ -109,14 +109,14 @@ export function Navbar() {
 
             <div className="flex items-center gap-3">
               <div className="hidden md:block">
-                <Button onClick={() => go('contact')} className="!min-h-10 !px-5 text-sm">Let’s Talk</Button>
+                <Button onClick={() => go('contact')} className="!min-h-10 !px-5 text-sm">{CTA_TALK}</Button>
               </div>
               <button
                 type="button"
                 className="relative z-10 grid h-11 w-11 place-items-center rounded-full border border-titanium/20 lg:hidden"
                 aria-expanded={open}
                 aria-controls="mobile-menu"
-                aria-label={open ? 'Close menu' : 'Open menu'}
+                aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
                 onClick={() => setOpen((o) => !o)}
               >
                 <span className="relative block h-3 w-5">
@@ -135,7 +135,7 @@ export function Navbar() {
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Menu"
+            aria-label="Menú"
             className="fixed inset-0 z-40 flex flex-col bg-obsidian lg:hidden"
             initial={reduce ? { opacity: 0 } : { clipPath: 'inset(0 0 100% 0)' }}
             animate={reduce ? { opacity: 1 } : { clipPath: 'inset(0 0 0% 0)' }}
@@ -171,7 +171,7 @@ export function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, transition: { delay: 0.6 } }}
             >
-              <Button onClick={() => go('contact')} className="w-full">Let’s Talk</Button>
+              <Button onClick={() => go('contact')} className="w-full">{CTA_TALK}</Button>
               <p className="text-sm text-titanium/60">{SLOGAN}</p>
             </motion.div>
           </motion.div>

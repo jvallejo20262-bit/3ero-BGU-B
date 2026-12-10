@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { PRODUCTS, type ProductId } from '../data/content'
+import { PRODUCTS, PRODUCTS_INTEREST, type ProductId } from '../data/content'
 import { EASE_OUT } from '../animations/motion'
 import { requestContact } from '../lib/interest'
 import { Eyebrow } from '../components/ui/Eyebrow'
@@ -58,17 +58,17 @@ export function Products() {
       <div className="container-x relative">
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <Reveal><Eyebrow index="03">Products · NEXORA Ecosystem</Eyebrow></Reveal>
+            <Reveal><Eyebrow index="03">Productos · Ecosistema NEXORA</Eyebrow></Reveal>
             <SplitHeading
               id="products-title"
-              lines={['One Ecosystem.', 'Multiple Possibilities.']}
+              lines={['Un ecosistema.', 'Múltiples posibilidades.']}
               className="mt-6 font-display text-[clamp(2.2rem,5.4vw,4.8rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
               lineClassName={(i) => (i === 1 ? 'text-titanium/45' : '')}
             />
           </div>
           <Reveal className="lg:col-span-4" delay={0.2}>
             <p className="max-w-sm text-[1.02rem] leading-relaxed text-titanium/75 lg:ml-auto">
-              Connected technology designed to simplify, optimize and transform business operations.
+              Tecnología conectada, diseñada para simplificar, optimizar y transformar las operaciones empresariales.
             </p>
           </Reveal>
         </div>
@@ -80,7 +80,7 @@ export function Products() {
           onMouseLeave={() => setPaused(false)}
         >
           {/* Product list (tabs) */}
-          <div role="tablist" aria-label="NEXORA products" aria-orientation="vertical" onKeyDown={onKey}
+          <div role="tablist" aria-label="Productos NEXORA" aria-orientation="vertical" onKeyDown={onKey}
             className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] lg:col-span-4 lg:flex-col lg:overflow-visible lg:pb-0">
             {PRODUCTS.map((p, i) => {
               const on = i === index
@@ -144,9 +144,9 @@ export function Products() {
               <div className="mt-6 flex flex-col gap-4 border-t border-titanium/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-display text-lg font-semibold">{active.name}</p>
-                  <p className="mt-1 text-xs text-titanium/50">Interface concept · illustrative data · in development</p>
+                  <p className="mt-1 text-xs text-titanium/50">Concepto de interfaz · datos ilustrativos · en desarrollo</p>
                 </div>
-                <Button variant="ghost" onClick={() => requestContact('NEXORA Products (early access)')}>Learn More</Button>
+                <Button variant="ghost" onClick={() => requestContact(PRODUCTS_INTEREST)}>Saber más</Button>
               </div>
             </div>
           </div>

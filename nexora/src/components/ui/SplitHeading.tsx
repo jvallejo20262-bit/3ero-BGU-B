@@ -30,7 +30,7 @@ export function SplitHeading({ lines, className, as = 'h2', delay = 0, immediate
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.11, delayChildren: delay } } }}
     >
       {lines.map((l, i) => (
-        <span key={i} aria-hidden="true" className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+        <span key={i} aria-hidden="true" className="block overflow-hidden pb-[0.08em] -mb-[0.08em] pt-[0.14em] -mt-[0.14em]">
           <motion.span
             className={`block will-change-transform ${lineClassName?.(i) ?? ''}`}
             variants={{

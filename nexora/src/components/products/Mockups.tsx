@@ -25,7 +25,7 @@ function Chrome({ title, children }: { title: string; children: React.ReactNode 
         </div>
         <span className="text-xs text-titanium/60">{title}</span>
         <span className="ml-auto flex items-center gap-1.5 rounded-md border border-titanium/10 px-2 py-1 text-[0.65rem] text-titanium/50">
-          <Search className="h-3 w-3" aria-hidden="true" /> Search
+          <Search className="h-3 w-3" aria-hidden="true" /> Buscar
         </span>
       </div>
       <div className="relative flex-1 overflow-hidden p-4 sm:p-5">{children}</div>
@@ -34,18 +34,18 @@ function Chrome({ title, children }: { title: string; children: React.ReactNode 
 }
 
 const STOCK = [
-  { sku: 'SKU-1042', name: 'Product A', loc: 'WH-01 · A3', v: 0.82 },
-  { sku: 'SKU-2187', name: 'Product B', loc: 'WH-01 · C1', v: 0.46 },
-  { sku: 'SKU-3305', name: 'Product C', loc: 'WH-02 · B4', v: 0.14 },
-  { sku: 'SKU-4410', name: 'Product D', loc: 'WH-02 · A2', v: 0.67 },
-  { sku: 'SKU-5126', name: 'Product E', loc: 'WH-01 · D5', v: 0.31 },
+  { sku: 'SKU-1042', name: 'Producto A', loc: 'BOD-01 · A3', v: 0.82 },
+  { sku: 'SKU-2187', name: 'Producto B', loc: 'BOD-01 · C1', v: 0.46 },
+  { sku: 'SKU-3305', name: 'Producto C', loc: 'BOD-02 · B4', v: 0.14 },
+  { sku: 'SKU-4410', name: 'Producto D', loc: 'BOD-02 · A2', v: 0.67 },
+  { sku: 'SKU-5126', name: 'Producto E', loc: 'BOD-01 · D5', v: 0.31 },
 ]
 
 function InventoryMock() {
   return (
-    <Chrome title="Inventory · Stock overview">
+    <Chrome title="Inventario · Resumen de stock">
       <div className="grid grid-cols-3 gap-2.5">
-        {['Warehouses', 'Locations', 'Alerts'].map((k, i) => (
+        {['Bodegas', 'Ubicaciones', 'Alertas'].map((k, i) => (
           <motion.div key={k} {...item(i)} className="rounded-lg border border-titanium/10 bg-obsidian-3 p-3">
             <div className="text-[0.62rem] uppercase tracking-wider text-titanium/50">{k}</div>
             <div className="mt-2 h-2 w-10 rounded-full bg-titanium/25" />
@@ -54,7 +54,7 @@ function InventoryMock() {
       </div>
       <div className="mt-4 overflow-hidden rounded-lg border border-titanium/10">
         <div className="grid grid-cols-[1fr_1fr_1.3fr] gap-3 border-b border-titanium/10 bg-obsidian-3 px-3 py-2 text-[0.62rem] uppercase tracking-wider text-titanium/50">
-          <span>Item</span><span className="max-sm:hidden">Location</span><span>Stock level</span>
+          <span>Producto</span><span className="max-sm:hidden">Ubicación</span><span>Nivel de stock</span>
         </div>
         {STOCK.map((r, i) => (
           <motion.div key={r.sku} {...item(i + 3)} className="grid grid-cols-[1fr_1fr_1.3fr] items-center gap-3 border-b border-titanium/5 px-3 py-2.5 text-xs last:border-0">
@@ -72,7 +72,7 @@ function InventoryMock() {
                   transition={{ duration: 1.1, ease: EASE_OUT, delay: 0.35 + i * 0.07 }}
                 />
               </span>
-              {r.v < 0.2 && <Bell className="h-3 w-3 text-blue" aria-label="Low stock" />}
+              {r.v < 0.2 && <Bell className="h-3 w-3 text-blue" aria-label="Stock bajo" />}
             </span>
           </motion.div>
         ))}
@@ -92,8 +92,8 @@ function MobileMock() {
       >
         <div className="flex h-full flex-col overflow-hidden rounded-[26px] bg-obsidian-3 p-3.5">
           <div className="mx-auto mb-3 h-1.5 w-14 rounded-full bg-graphite" />
-          <div className="text-[0.6rem] uppercase tracking-widest text-titanium/50">New order</div>
-          <div className="mt-1 font-display text-sm font-semibold">Customer visit</div>
+          <div className="text-[0.6rem] uppercase tracking-widest text-titanium/50">Nuevo pedido</div>
+          <div className="mt-1 font-display text-sm font-semibold">Visita a cliente</div>
           <div className="mt-3 space-y-2">
             {[0.9, 0.7, 0.8].map((w, i) => (
               <motion.div key={i} {...item(i)} className="flex items-center gap-2 rounded-lg bg-obsidian-2 p-2">
@@ -104,7 +104,7 @@ function MobileMock() {
             ))}
           </div>
           <motion.div {...item(4)} className="mt-auto flex items-center justify-center gap-1.5 rounded-xl bg-blue py-2.5 text-[0.7rem] font-medium">
-            <Check className="h-3 w-3" aria-hidden="true" /> Confirm order
+            <Check className="h-3 w-3" aria-hidden="true" /> Confirmar pedido
           </motion.div>
         </div>
       </motion.div>
@@ -115,7 +115,7 @@ function MobileMock() {
         className="relative hidden h-[78%] max-h-[380px] aspect-[9/18.5] rounded-[30px] border border-titanium/15 bg-obsidian-2 p-2 sm:block"
       >
         <div className="flex h-full flex-col gap-2 overflow-hidden rounded-[23px] bg-obsidian-3 p-3">
-          <div className="text-[0.55rem] uppercase tracking-widest text-titanium/50">Route</div>
+          <div className="text-[0.55rem] uppercase tracking-widest text-titanium/50">Ruta</div>
           <svg viewBox="0 0 100 120" className="w-full flex-1" aria-hidden="true">
             <motion.path d="M15 105 L15 70 L50 70 L50 35 L85 35 L85 12" fill="none" stroke="#416BCE" strokeWidth="2.5"
               initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.4, ease: EASE_OUT, delay: 0.4 }} />
@@ -134,9 +134,9 @@ function IntelligenceMock() {
   const max = 80
   const pts = SERIES.map((v, i) => `${(i / (SERIES.length - 1)) * 100},${40 - (v / max) * 40}`).join(' ')
   return (
-    <Chrome title="Intelligence · Performance">
+    <Chrome title="Inteligencia · Rendimiento">
       <div className="grid grid-cols-3 gap-2.5">
-        {['Revenue', 'Margin', 'Turnover'].map((k, i) => (
+        {['Ventas', 'Margen', 'Rotación'].map((k, i) => (
           <motion.div key={k} {...item(i)} className="rounded-lg border border-titanium/10 bg-obsidian-3 p-3">
             <div className="text-[0.62rem] uppercase tracking-wider text-titanium/50">{k}</div>
             <div className="mt-2 flex items-end gap-0.5" aria-hidden="true">
@@ -150,8 +150,8 @@ function IntelligenceMock() {
       </div>
       <motion.div {...item(3)} className="mt-4 rounded-lg border border-titanium/10 bg-obsidian-3 p-4">
         <div className="flex items-center justify-between text-[0.62rem] uppercase tracking-wider text-titanium/50">
-          <span>Trend · 12 periods</span>
-          <span className="flex gap-3"><span className="text-arctic">Actual</span><span>Forecast</span></span>
+          <span>Tendencia · 12 periodos</span>
+          <span className="flex gap-3"><span className="text-arctic">Real</span><span>Proyección</span></span>
         </div>
         <svg viewBox="0 -2 100 44" preserveAspectRatio="none" className="mt-3 h-36 w-full" aria-hidden="true">
           {[0, 10, 20, 30, 40].map((y) => <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="#C5CAD1" strokeOpacity="0.08" strokeWidth="0.3" vectorEffect="non-scaling-stroke" />)}
@@ -171,18 +171,18 @@ function IntelligenceMock() {
 
 function AIMock() {
   return (
-    <Chrome title="AI · Operations assistant">
+    <Chrome title="IA · Asistente de operaciones">
       <div className="flex h-full flex-col gap-3">
         <motion.div {...item(0)} className="ml-auto max-w-[80%] rounded-2xl rounded-br-sm bg-graphite px-4 py-2.5 text-xs leading-relaxed">
-          Which items should we reorder this week?
+          ¿Qué productos debemos reponer esta semana?
         </motion.div>
         <motion.div {...item(2)} className="max-w-[88%] rounded-2xl rounded-bl-sm border border-titanium/10 bg-obsidian-3 px-4 py-3 text-xs leading-relaxed">
           <div className="mb-2 flex items-center gap-1.5 text-[0.62rem] uppercase tracking-wider text-blue">
-            <Sparkles className="h-3 w-3" aria-hidden="true" /> Analysis
+            <Sparkles className="h-3 w-3" aria-hidden="true" /> Análisis
           </div>
-          <span className="text-titanium/80">Based on recent sales and current stock, three items are likely to run out before the next delivery:</span>
+          <span className="text-titanium/80">Según las ventas recientes y el stock actual, tres productos podrían agotarse antes de la próxima entrega:</span>
           <ul className="mt-2 space-y-1.5">
-            {['Product C', 'Product E', 'Product B'].map((p, i) => (
+            {['Producto C', 'Producto E', 'Producto B'].map((p, i) => (
               <motion.li key={p} {...item(4 + i)} className="flex items-center gap-2">
                 <span className="h-1 w-1 rounded-full bg-blue" />
                 <span className="text-arctic">{p}</span>
@@ -191,11 +191,11 @@ function AIMock() {
           </ul>
         </motion.div>
         <motion.div {...item(7)} className="flex flex-wrap gap-2">
-          <span className="rounded-full bg-blue px-3 py-1.5 text-[0.68rem] font-medium">Draft purchase order</span>
-          <span className="rounded-full border border-titanium/15 px-3 py-1.5 text-[0.68rem] text-titanium/70">Notify purchasing</span>
+          <span className="rounded-full bg-blue px-3 py-1.5 text-[0.68rem] font-medium">Crear orden de compra</span>
+          <span className="rounded-full border border-titanium/15 px-3 py-1.5 text-[0.68rem] text-titanium/70">Avisar a compras</span>
         </motion.div>
         <div className="mt-auto flex items-center gap-2 rounded-xl border border-titanium/10 px-3 py-2.5 text-xs text-titanium/40">
-          Ask about your operation…
+          Pregunta sobre tu operación…
           <motion.span className="h-3.5 w-px bg-titanium/60" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1.1, repeat: Infinity }} />
         </div>
       </div>

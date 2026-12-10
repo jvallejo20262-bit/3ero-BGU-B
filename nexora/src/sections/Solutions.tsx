@@ -55,10 +55,10 @@ function SolutionCard({ s, i }: { s: (typeof SOLUTIONS)[number]; i: number }) {
           type="button"
           onClick={() => requestContact(s.title)}
           className="relative mt-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-obsidian after:absolute after:inset-0 after:content-['']"
-          aria-label={`Discuss ${s.title} with NEXORA`}
+          aria-label={`Conversar con NEXORA sobre ${s.title}`}
         >
           <span className="relative">
-            Discover more
+            Descubrir más
             <span className="absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-blue transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
           </span>
           <ArrowRight className="h-4 w-4 text-blue transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
@@ -79,17 +79,17 @@ export function Solutions() {
       <div className="container-x relative">
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <Reveal><Eyebrow index="02" tone="light">Solutions</Eyebrow></Reveal>
+            <Reveal><Eyebrow index="02" tone="light">Soluciones</Eyebrow></Reveal>
             <SplitHeading
               id="solutions-title"
-              lines={['Technology built', 'around your business.']}
+              lines={['Tecnología creada', 'en torno a tu negocio.']}
               className="mt-6 font-display text-[clamp(2.2rem,5.4vw,4.8rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
               lineClassName={(i) => (i === 1 ? 'text-graphite/45' : '')}
             />
           </div>
           <Reveal className="lg:col-span-4" delay={0.2}>
             <p className="max-w-sm text-[1.02rem] leading-relaxed text-graphite/80 lg:ml-auto">
-              Six disciplines, one approach: understand the operation first, then design the technology around it.
+              Seis disciplinas, un mismo enfoque: primero entender la operación y después diseñar la tecnología a su medida.
             </p>
           </Reveal>
         </div>

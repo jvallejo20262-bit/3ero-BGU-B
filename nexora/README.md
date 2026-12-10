@@ -1,8 +1,8 @@
 # NEXORA — Sitio web institucional
 
-**Technology that moves business forward.**
+**Tecnología que impulsa los negocios.**
 
-Sitio de una sola página para NEXORA Technology Group, construido con React, TypeScript, Vite, Tailwind CSS v4 y Motion.
+Sitio de una sola página, con todos los textos en español, para NEXORA Technology Group, construido con React, TypeScript, Vite, Tailwind CSS v4 y Motion.
 
 ## Cómo ejecutarlo
 

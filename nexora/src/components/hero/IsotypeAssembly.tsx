@@ -44,7 +44,7 @@ export function IsotypeAssembly({ className = '' }: { className?: string }) {
   return (
     <div ref={ref} className={`relative [perspective:1200px] ${className}`}>
       <motion.div style={reduce ? undefined : { rotateX: rotX, rotateY: rotY }} className="relative h-full w-full [transform-style:preserve-3d]">
-        <svg viewBox="-14 -14 128 124" className="h-full w-full overflow-visible" role="img" aria-label="NEXORA isotype">
+        <svg viewBox="-14 -14 128 124" className="h-full w-full overflow-visible" role="img" aria-label="Isotipo NEXORA">
           {/* Construction grid */}
           <g aria-hidden="true">
             <motion.rect
@@ -81,12 +81,12 @@ export function IsotypeAssembly({ className = '' }: { className?: string }) {
               <line x1={-6} x2={-6} y1={0} y2={96} stroke="#416BCE" strokeWidth={0.3} />
               <line x1={-7.5} x2={-4.5} y1={0} y2={0} stroke="#416BCE" strokeWidth={0.3} />
               <line x1={-7.5} x2={-4.5} y1={96} y2={96} stroke="#416BCE" strokeWidth={0.3} />
-              <text x={-9} y={48} transform="rotate(-90 -9 48)" textAnchor="middle">24 MODULES</text>
+              <text x={-9} y={48} transform="rotate(-90 -9 48)" textAnchor="middle">24 MÓDULOS</text>
               <line x1={0} x2={24} y1={102} y2={102} stroke="#416BCE" strokeWidth={0.3} />
               <line x1={0} x2={0} y1={100.5} y2={103.5} stroke="#416BCE" strokeWidth={0.3} />
               <line x1={24} x2={24} y1={100.5} y2={103.5} stroke="#416BCE" strokeWidth={0.3} />
-              <text x={12} y={107.5} textAnchor="middle">6 MODULES</text>
-              <text x={100} y={107.5} textAnchor="end" fillOpacity={0.4}>NEXORA · ISOTYPE v1.0</text>
+              <text x={12} y={107.5} textAnchor="middle">6 MÓDULOS</text>
+              <text x={100} y={107.5} textAnchor="end" fillOpacity={0.4}>NEXORA · ISOTIPO v1.0</text>
             </motion.g>
           </g>
 

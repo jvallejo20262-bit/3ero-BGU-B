@@ -89,14 +89,14 @@ export function ConnectedIntelligence() {
     <section id="connected" aria-labelledby="connected-title" className="relative overflow-hidden border-t border-titanium/10 bg-obsidian py-24 outline-none md:py-36">
       <div className="container-x">
         <div className="text-center">
-          <Reveal className="flex justify-center"><Eyebrow index="04">How it connects</Eyebrow></Reveal>
-          <SplitHeading id="connected-title" lines={['Connected Intelligence.']}
+          <Reveal className="flex justify-center"><Eyebrow index="04">Cómo se conecta</Eyebrow></Reveal>
+          <SplitHeading id="connected-title" lines={['Inteligencia conectada.']}
             className="mt-6 font-display text-[clamp(2.2rem,5.4vw,4.8rem)] font-semibold leading-[1.02] tracking-[-0.035em]" />
         </div>
 
         <div ref={ref} className="mt-16 md:mt-20">
           {/* Pipeline */}
-          <ol className="relative grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-0" aria-label="From business data to growth">
+          <ol className="relative grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-0" aria-label="De los datos del negocio al crecimiento">
             {/* connector rail (desktop) */}
             <span aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-[34px] hidden h-px bg-titanium/15 md:block">
               <motion.span className="absolute inset-y-0 left-0 bg-blue" animate={{ width: `${(stage / (FLOW.length - 1)) * 100}%` }}

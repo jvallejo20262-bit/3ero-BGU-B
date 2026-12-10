@@ -29,7 +29,7 @@ export async function submitContact(payload: ContactPayload): Promise<SubmitResu
       ok: false,
       reason: 'not-configured',
       message:
-        'Our contact service is not connected yet, so this message was not sent. Your details are still in the form.',
+        'Nuestro servicio de contacto aún no está conectado, así que este mensaje no se envió. Tus datos siguen en el formulario.',
     }
   }
   const controller = new AbortController()
@@ -42,14 +42,14 @@ export async function submitContact(payload: ContactPayload): Promise<SubmitResu
       signal: controller.signal,
     })
     if (!res.ok) {
-      return { ok: false, reason: 'server', message: 'The server could not process your message. Please try again.' }
+      return { ok: false, reason: 'server', message: 'El servidor no pudo procesar tu mensaje. Inténtalo de nuevo.' }
     }
     return { ok: true }
   } catch {
     return {
       ok: false,
       reason: 'network',
-      message: 'We could not reach the server. Check your connection and try again.',
+      message: 'No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.',
     }
   } finally {
     clearTimeout(timer)

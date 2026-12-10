@@ -1,178 +1,158 @@
 /**
- * All site copy lives here so it can be edited (or translated) without touching
- * components. Nothing in this file states clients, years, headcount, metrics or
- * awards — NEXORA has not published any, so none are shown.
+ * Todos los textos del sitio viven aquí, para editarlos sin tocar componentes.
+ * No se publican clientes, años, número de empleados, métricas ni premios:
+ * NEXORA aún no los ha publicado, así que no se muestran.
  */
 
 export const NAV_LINKS = [
-  { id: 'home', label: 'Home' },
-  { id: 'solutions', label: 'Solutions' },
-  { id: 'products', label: 'Products' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', label: 'Inicio' },
+  { id: 'solutions', label: 'Soluciones' },
+  { id: 'products', label: 'Productos' },
+  { id: 'about', label: 'Nosotros' },
+  { id: 'contact', label: 'Contacto' },
 ] as const
 
+export const CTA_TALK = 'Hablemos'
+
 export const HERO = {
-  eyebrow: 'Software · SaaS · Artificial Intelligence',
-  title: ['Technology', 'that moves', 'business forward.'],
+  eyebrow: 'Software · SaaS · Inteligencia Artificial',
+  title: ['Tecnología', 'que impulsa', 'los negocios.'],
   subtitle:
-    'We design intelligent digital solutions that transform business operations, connect information and accelerate growth.',
-  primary: 'Explore Our Solutions',
-  secondary: 'Let’s Talk',
+    'Diseñamos soluciones digitales inteligentes que transforman operaciones empresariales, conectan información e impulsan el crecimiento.',
+  primary: 'Explora nuestras soluciones',
+  secondary: CTA_TALK,
 }
 
 export const INTRO = {
-  eyebrow: 'Who we are',
-  title: 'Beyond Technology. Business Evolution.',
-  body: 'At NEXORA, we believe technology should do more than support businesses. It should transform the way they operate, connect information and create opportunities for growth.',
+  eyebrow: 'Quiénes somos',
+  title: ['Más allá de la tecnología.', 'Evolución empresarial.'],
+  body: 'En NEXORA creemos que la tecnología debe hacer más que apoyar a las empresas. Debe transformar la forma en que operan, conectar la información y crear oportunidades de crecimiento.',
   pillars: [
-    { n: '01', name: 'Innovation', line: 'New answers to real operational problems.' },
-    { n: '02', name: 'Intelligence', line: 'Data that informs every decision.' },
-    { n: '03', name: 'Evolution', line: 'Systems that grow with the business.' },
-    { n: '04', name: 'Precision', line: 'Engineering without unnecessary pieces.' },
+    { n: '01', name: 'Innovación', line: 'Nuevas respuestas a problemas reales de operación.' },
+    { n: '02', name: 'Inteligencia', line: 'Datos que respaldan cada decisión.' },
+    { n: '03', name: 'Evolución', line: 'Sistemas que crecen junto al negocio.' },
+    { n: '04', name: 'Precisión', line: 'Ingeniería sin piezas innecesarias.' },
   ],
 }
 
 export type SolutionId = 'software' | 'apps' | 'inventory' | 'ai' | 'bi' | 'automation'
 
-export const SOLUTIONS: { id: SolutionId; title: string; body: string }[] = [
+export const SOLUTIONS: { id: SolutionId; title: string; short: string; body: string }[] = [
   {
     id: 'software',
-    title: 'Custom Software Development',
-    body: 'We develop tailored software solutions designed around your business operations and objectives.',
+    title: 'Desarrollo de Software a Medida',
+    short: 'Software a medida',
+    body: 'Desarrollamos soluciones de software diseñadas en torno a las operaciones y los objetivos de tu empresa.',
   },
   {
     id: 'apps',
-    title: 'Business Applications',
-    body: 'Powerful mobile and web applications that connect teams, processes and information.',
+    title: 'Aplicaciones Empresariales',
+    short: 'Aplicaciones',
+    body: 'Aplicaciones móviles y web que conectan equipos, procesos e información.',
   },
   {
     id: 'inventory',
-    title: 'Inventory & Operations Management',
-    body: 'Digital tools that improve inventory visibility, warehouse operations and business control.',
+    title: 'Gestión de Inventarios y Operaciones',
+    short: 'Inventarios',
+    body: 'Herramientas digitales que mejoran la visibilidad del inventario, la operación de bodegas y el control del negocio.',
   },
   {
     id: 'ai',
-    title: 'Artificial Intelligence',
-    body: 'Intelligent systems that automate processes and transform business data into actionable insights.',
+    title: 'Inteligencia Artificial',
+    short: 'Inteligencia Artificial',
+    body: 'Sistemas inteligentes que automatizan procesos y convierten los datos del negocio en información útil para actuar.',
   },
   {
     id: 'bi',
-    title: 'Business Intelligence',
-    body: 'Advanced dashboards, analytics and reporting systems that support better business decisions.',
+    title: 'Inteligencia de Negocios',
+    short: 'Inteligencia de Negocios',
+    body: 'Tableros, analítica y reportes avanzados que respaldan mejores decisiones.',
   },
   {
     id: 'automation',
-    title: 'Business Automation',
-    body: 'Optimize repetitive processes, reduce operational friction and improve productivity.',
+    title: 'Automatización Empresarial',
+    short: 'Automatización',
+    body: 'Optimiza procesos repetitivos, reduce fricciones operativas y mejora la productividad.',
   },
 ]
 
 export type ProductId = 'inventory' | 'mobile' | 'intelligence' | 'ai'
 
-export const PRODUCTS: {
-  id: ProductId
-  name: string
-  short: string
-  body: string
-  status: string
-}[] = [
-  {
-    id: 'inventory',
-    name: 'NEXORA INVENTORY',
-    short: 'Inventory',
-    body: 'Inventory, warehouse and product management.',
-    status: 'Coming Soon',
-  },
-  {
-    id: 'mobile',
-    name: 'NEXORA MOBILE',
-    short: 'Mobile',
-    body: 'Business mobile applications and digital experiences.',
-    status: 'Coming Soon',
-  },
-  {
-    id: 'intelligence',
-    name: 'NEXORA INTELLIGENCE',
-    short: 'Intelligence',
-    body: 'Analytics, dashboards and business intelligence.',
-    status: 'Coming Soon',
-  },
-  {
-    id: 'ai',
-    name: 'NEXORA AI',
-    short: 'AI',
-    body: 'Artificial intelligence and business automation.',
-    status: 'Coming Soon',
-  },
+export const PRODUCT_STATUS = 'Próximamente'
+
+export const PRODUCTS: { id: ProductId; name: string; body: string; status: string }[] = [
+  { id: 'inventory', name: 'NEXORA INVENTORY', body: 'Gestión de inventarios, bodegas y productos.', status: PRODUCT_STATUS },
+  { id: 'mobile', name: 'NEXORA MOBILE', body: 'Aplicaciones móviles empresariales y experiencias digitales.', status: PRODUCT_STATUS },
+  { id: 'intelligence', name: 'NEXORA INTELLIGENCE', body: 'Analítica, tableros e inteligencia de negocios.', status: PRODUCT_STATUS },
+  { id: 'ai', name: 'NEXORA AI', body: 'Inteligencia artificial y automatización empresarial.', status: PRODUCT_STATUS },
 ]
 
 export const FLOW = [
   {
     id: 'data',
-    label: 'Business Data',
-    title: 'Every source, one picture.',
-    body: 'Sales, inventory, purchasing and operations are connected so information stops living in isolated spreadsheets and systems.',
+    label: 'Datos del negocio',
+    title: 'Todas las fuentes, una sola visión.',
+    body: 'Ventas, inventario, compras y operaciones se conectan para que la información deje de vivir en hojas de cálculo y sistemas aislados.',
   },
   {
     id: 'intelligence',
-    label: 'Intelligence',
-    title: 'Information becomes insight.',
-    body: 'Analytics and AI models identify patterns, anticipate demand and surface what deserves attention first.',
+    label: 'Inteligencia',
+    title: 'La información se vuelve conocimiento.',
+    body: 'La analítica y los modelos de IA identifican patrones, anticipan la demanda y muestran primero lo que merece atención.',
   },
   {
     id: 'automation',
-    label: 'Automation',
-    title: 'Insight becomes action.',
-    body: 'Repetitive tasks — reorders, approvals, reports, alerts — run on their own, with people focused on decisions.',
+    label: 'Automatización',
+    title: 'El conocimiento se vuelve acción.',
+    body: 'Las tareas repetitivas — pedidos, aprobaciones, reportes, alertas — se ejecutan solas, y las personas se enfocan en decidir.',
   },
   {
     id: 'growth',
-    label: 'Growth',
-    title: 'Operations that scale.',
-    body: 'With less friction and better decisions, the business can grow without its processes holding it back.',
+    label: 'Crecimiento',
+    title: 'Operaciones que escalan.',
+    body: 'Con menos fricción y mejores decisiones, la empresa puede crecer sin que sus procesos la frenen.',
   },
 ] as const
 
 export const WHY = {
-  title: 'Technology with a Purpose.',
+  title: ['Tecnología', 'con propósito.'],
   items: [
-    { n: '01', title: 'Tailored Solutions', body: 'Technology designed around real business needs.' },
-    { n: '02', title: 'Connected Systems', body: 'Solutions that connect information and operations.' },
-    { n: '03', title: 'Intelligent Decisions', body: 'Data transformed into actionable insights.' },
-    { n: '04', title: 'Scalable Architecture', body: 'Technology designed to evolve alongside businesses.' },
+    { n: '01', title: 'Soluciones a medida', body: 'Tecnología diseñada en torno a necesidades reales del negocio.' },
+    { n: '02', title: 'Sistemas conectados', body: 'Soluciones que conectan información y operaciones.' },
+    { n: '03', title: 'Decisiones inteligentes', body: 'Datos convertidos en información útil para actuar.' },
+    { n: '04', title: 'Arquitectura escalable', body: 'Tecnología diseñada para evolucionar junto a las empresas.' },
   ],
 }
 
 export const ABOUT = {
-  title: 'Building What Comes Next.',
+  title: ['Construyendo', 'lo que viene.'],
   body: [
-    'NEXORA is a technology company focused on creating intelligent digital solutions that help businesses evolve.',
-    'Through software development, SaaS platforms, automation and artificial intelligence, we aim to redefine how organizations operate and grow.',
+    'NEXORA es una empresa de tecnología enfocada en crear soluciones digitales inteligentes que ayudan a las empresas a evolucionar.',
+    'A través del desarrollo de software, plataformas SaaS, automatización e inteligencia artificial, buscamos redefinir cómo operan y crecen las organizaciones.',
   ],
   traits: [
-    { k: 'International vision', v: 'Built for businesses in any market.' },
-    { k: 'Innovation', v: 'Modern technology, applied with purpose.' },
-    { k: 'Evolution', v: 'Products designed to keep improving.' },
-    { k: 'Technology architecture', v: 'Modular, connected and scalable.' },
-    { k: 'Strategic thinking', v: 'Business first, technology second.' },
+    { k: 'Visión internacional', v: 'Pensada para empresas de cualquier mercado.' },
+    { k: 'Innovación', v: 'Tecnología moderna, aplicada con propósito.' },
+    { k: 'Evolución', v: 'Productos diseñados para seguir mejorando.' },
+    { k: 'Arquitectura tecnológica', v: 'Modular, conectada y escalable.' },
+    { k: 'Pensamiento estratégico', v: 'Primero el negocio, después la tecnología.' },
   ],
+  marquee: ['Software', 'SaaS', 'Automatización', 'Inteligencia Artificial', 'Inteligencia de Negocios', 'Aplicaciones'],
 }
+
+export const OTHER_INTEREST = 'Otro'
+export const PRODUCTS_INTEREST = 'Productos NEXORA (acceso anticipado)'
 
 export const CONTACT = {
-  title: 'Let’s Build What’s Next.',
-  subtitle: 'Have a business challenge? Let’s explore how technology can move your business forward.',
-  interests: [
-    'Custom Software Development',
-    'Business Applications',
-    'Inventory & Operations Management',
-    'Artificial Intelligence',
-    'Business Intelligence',
-    'Business Automation',
-    'NEXORA Products (early access)',
-    'Other',
+  title: ['Construyamos', 'lo que viene.'],
+  subtitle: '¿Tienes un desafío en tu empresa? Exploremos cómo la tecnología puede impulsar tu negocio.',
+  steps: [
+    'Cuéntanos sobre tu operación y el desafío.',
+    'Lo revisamos y te respondemos.',
+    'Juntos definimos la solución adecuada.',
   ],
-  cta: 'Start a Conversation',
+  interests: [...SOLUTIONS.map((s) => s.title), PRODUCTS_INTEREST, OTHER_INTEREST],
+  cta: 'Iniciar conversación',
 }
 
-export const SLOGAN = 'Technology that moves business forward.'
+export const SLOGAN = 'Tecnología que impulsa los negocios.'

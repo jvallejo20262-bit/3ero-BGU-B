@@ -14,25 +14,25 @@ export function Footer() {
   const link = 'text-sm text-titanium/65 transition-colors hover:text-arctic'
   return (
     <footer className="relative overflow-hidden border-t border-titanium/10 bg-obsidian pt-20" aria-labelledby="footer-title">
-      <h2 id="footer-title" className="sr-only">Footer</h2>
+      <h2 id="footer-title" className="sr-only">Pie de página</h2>
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <span className="text-[34px]"><Logo descriptor /></span>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-titanium/65">{SLOGAN}</p>
-            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Social media (coming soon)">
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Redes sociales (próximamente)">
               {SOCIAL.map((s) => (
                 <li key={s}>
-                  <span className="inline-flex cursor-default items-center rounded-full border border-titanium/12 px-3 py-1.5 text-xs text-titanium/45" title={`${s} — coming soon`}>
+                  <span className="inline-flex cursor-default items-center rounded-full border border-titanium/12 px-3 py-1.5 text-xs text-titanium/45" title={`${s} — próximamente`}>
                     {s}
                   </span>
                 </li>
               ))}
             </ul>
           </div>
-          <nav className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8" aria-label="Footer">
+          <nav className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8" aria-label="Pie de página">
             <div>
-              <h3 className="eyebrow text-titanium/45">Navigation</h3>
+              <h3 className="eyebrow text-titanium/45">Navegación</h3>
               <ul className="mt-5 space-y-3">
                 {NAV_LINKS.map((l) => (
                   <li key={l.id}><a href={`#${l.id}`} onClick={(e) => { e.preventDefault(); scrollToId(l.id) }} className={link}>{l.label}</a></li>
@@ -40,7 +40,7 @@ export function Footer() {
               </ul>
             </div>
             <div className="sm:col-span-1">
-              <h3 className="eyebrow text-titanium/45">Solutions</h3>
+              <h3 className="eyebrow text-titanium/45">Soluciones</h3>
               <ul className="mt-5 space-y-3">
                 {SOLUTIONS.map((s) => (
                   <li key={s.id}><button type="button" onClick={() => requestContact(s.title)} className={`${link} text-left`}>{s.title}</button></li>
@@ -48,7 +48,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="eyebrow text-titanium/45">Products</h3>
+              <h3 className="eyebrow text-titanium/45">Productos</h3>
               <ul className="mt-5 space-y-3">
                 {PRODUCTS.map((p) => (
                   <li key={p.id}><a href="#products" onClick={(e) => { e.preventDefault(); scrollToId('products') }} className={link}>{p.name}</a></li>
@@ -56,9 +56,9 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="eyebrow text-titanium/45">Contact</h3>
+              <h3 className="eyebrow text-titanium/45">Contacto</h3>
               <ul className="mt-5 space-y-3">
-                <li><a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId('contact') }} className={link}>Start a conversation</a></li>
+                <li><a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId('contact') }} className={link}>Iniciar una conversación</a></li>
               </ul>
             </div>
           </nav>
@@ -74,9 +74,9 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col-reverse items-start justify-between gap-4 border-t border-titanium/10 py-7 text-xs text-titanium/50 sm:flex-row sm:items-center">
-          <p>© 2026 NEXORA Technology Group. All rights reserved.</p>
+          <p>© 2026 NEXORA Technology Group. Todos los derechos reservados.</p>
           <button type="button" onClick={() => scrollToId('home')} className="group inline-flex items-center gap-2 hover:text-arctic">
-            Back to top
+            Volver arriba
             <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
           </button>
         </div>

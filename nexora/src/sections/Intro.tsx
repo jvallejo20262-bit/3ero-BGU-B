@@ -123,7 +123,7 @@ export function Intro() {
             <Reveal><Eyebrow index="01">{INTRO.eyebrow}</Eyebrow></Reveal>
             <SplitHeading
               id="intro-title"
-              lines={['Beyond Technology.', 'Business Evolution.']}
+              lines={INTRO.title}
               className="mt-6 font-display text-[clamp(1.9rem,3vw,2.6rem)] font-semibold leading-[1.08]"
               lineClassName={(i) => (i === 1 ? 'text-titanium/60' : '')}
             />

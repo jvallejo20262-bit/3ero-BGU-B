@@ -33,8 +33,8 @@ export function Why() {
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
-            <Reveal><Eyebrow index="05" tone="light">Why NEXORA</Eyebrow></Reveal>
-            <SplitHeading id="why-title" lines={['Technology', 'with a Purpose.']}
+            <Reveal><Eyebrow index="05" tone="light">Por qué NEXORA</Eyebrow></Reveal>
+            <SplitHeading id="why-title" lines={WHY.title}
               className="mt-6 font-display text-[clamp(2.2rem,5vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
               lineClassName={(i) => (i === 1 ? 'text-graphite/45' : '')} />
             <div className="mt-14 hidden lg:block">

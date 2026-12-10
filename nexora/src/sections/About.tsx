@@ -48,15 +48,15 @@ function Globe() {
   )
 }
 
-const WORDS = ['Software', 'SaaS', 'Automation', 'Artificial Intelligence', 'Business Intelligence', 'Applications']
+const WORDS = ABOUT.marquee
 
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative overflow-hidden bg-obsidian pt-24 outline-none md:pt-36">
       <div className="container-x grid items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <Reveal><Eyebrow index="06">About NEXORA</Eyebrow></Reveal>
-          <SplitHeading id="about-title" lines={['Building', 'What Comes Next.']}
+          <Reveal><Eyebrow index="06">Sobre NEXORA</Eyebrow></Reveal>
+          <SplitHeading id="about-title" lines={ABOUT.title}
             className="mt-6 font-display text-[clamp(2.2rem,5.4vw,4.8rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
             lineClassName={(i) => (i === 1 ? 'text-titanium-gradient' : '')} />
           <div className="mt-8 space-y-5">

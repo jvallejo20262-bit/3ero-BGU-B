@@ -31,7 +31,7 @@ export function Hero() {
         }
 
   return (
-    <section id="home" ref={ref} aria-label="Introduction" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden outline-none">
+    <section id="home" ref={ref} aria-label="Presentación" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden outline-none">
       {/* Atmosphere: grid + connection field + a single restrained glow */}
       <div className="grid-lines noise-mask pointer-events-none absolute inset-0 -z-10" />
       <ConnectionField className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-80" />
@@ -113,9 +113,9 @@ export function Hero() {
           {...appear(T_TEXT + 1, 0)}
           className="mt-12 flex items-center justify-between gap-6 border-t border-titanium/10 py-5 text-xs text-titanium/60"
         >
-          <ul className="hidden flex-wrap gap-x-6 gap-y-2 md:flex" aria-label="Capabilities">
+          <ul className="hidden flex-wrap gap-x-6 gap-y-2 md:flex" aria-label="Capacidades">
             {SOLUTIONS.map((s) => (
-              <li key={s.id} className="tracking-wide">{s.title.replace(' Development', '').replace(' & Operations Management', '')}</li>
+              <li key={s.id} className="tracking-wide">{s.short}</li>
             ))}
           </ul>
           <button
@@ -123,7 +123,7 @@ export function Hero() {
             onClick={() => scrollToId('intro')}
             className="group flex items-center gap-3 tracking-[0.2em] uppercase max-md:mx-auto"
           >
-            Scroll
+            Desliza
             <span className="relative block h-8 w-px overflow-hidden bg-titanium/20">
               <span className="absolute inset-x-0 top-0 h-1/2 bg-arctic motion-safe:animate-[scrollcue_2s_ease-in-out_infinite]" />
             </span>
