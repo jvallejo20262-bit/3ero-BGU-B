@@ -35,6 +35,58 @@ Fotografías (f-*.webp y c-*.webp)  Fotos reales de Wikimedia Commons en dominio
   c-atun.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/649b24c4-a298-59b5-96ed-6fa96c7603e8.jpeg
   c-pollobrocoli.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/5b9e82dd-9670-5e1c-8b87-98701e4c3e1d.jpeg
   c-carne.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d930e0cd-44d6-5fdd-bfd9-bd50fc683b30.jpeg
+  c-huevofrito.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/798bf203-5dd7-5823-a726-ab52194e15cf.jpeg
+  c-omelet.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/c06e2816-7ae0-52ae-80d1-569d302e8b80.jpeg
+  c-huevococido.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/4716e03c-17bd-585a-a046-357e818d83d5.jpeg
+  c-arroz.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d9c0e94c-d9ac-53d9-b012-b76063dd4795.jpeg
+  c-arrozfrejol.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/56ecfcf6-f5d3-5fe9-8720-ccb60cac1981.jpeg
+  c-arrozmixto.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/2fb94a74-adae-5c62-bf5d-7d6dac951142.jpeg
+  c-legumbres.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/40c8baf6-1395-5cc7-a000-0cda2a6153cf.jpeg
+  c-hummus.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d219ff4c-3661-55bd-b966-c9b3369ab6e9.jpeg
+  c-ensalada.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/e04b40e4-71d5-5b3c-8526-72ce942939fd.jpeg
+  c-papa.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/3997558c-7c7b-53e3-abaa-969ef39918ae.jpeg
+  c-chuleta.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/dfd1d17f-8064-5f6e-b9d3-7c5cd2bfde4a.jpeg
+  c-quinua.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/e399b428-6aa5-5347-ab4b-3063ef176a3c.jpeg
+  c-vegetariano.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/afe0b32e-a7ea-5d12-8274-5e328f2baa68.jpeg
+  c-queso.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/2fa7f1e7-d55b-5af6-8f69-344f1d7aa315.jpeg
+  c-batidofresa.webp  https://creativecommons.org/publicdomain/mark/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/15c0680a-b575-5922-addb-b8a66021ebed.jpeg
+  c-batidobanano.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d45ba641-cd03-5454-bec4-7074a3c27975.jpeg
+  c-panqueque.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/4e9695bf-6ddc-5dee-9c19-f54e349df75d.jpeg
+  c-papaya.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/ff4efe1b-95a9-5dc4-9d6f-85f9810c6642.jpeg
+  c-mango.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/52a02cf2-519c-5e34-81c8-eb18b84cbb2e.jpeg
+  c-sandia.webp  https://creativecommons.org/publicdomain/mark/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/f71aa001-bdbd-58d3-82e6-ab529e0f6507.jpeg
+  c-pera.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/e3d16757-a573-5fc1-979b-ceed8319d8ee.jpeg
+  c-kiwi.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/70183cca-26c5-50c7-97ba-0cb088b36c43.jpeg
+  c-leche.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/5af42927-0346-56ec-b0b0-ea80d14b9952.jpeg
+  c-cafe.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/332e79b3-0b8c-528f-92fb-5171e145505e.jpeg
+  c-te.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/07dae015-7ad4-5557-8073-1c5c394a52b5.jpeg
+  c-pan.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/8953a8cb-ef32-539a-8937-92a6ed876ec3.jpeg
+  c-tacos.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/9ed6a61f-bbc4-54c2-b877-f7374e0c4bc0.jpeg
+  c-tortillamaiz.webp  https://creativecommons.org/publicdomain/mark/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/efd0c894-6d97-5e3f-9b02-f539338f2c61.jpeg
+  c-hamburguesa.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/13923389-5eba-5983-bc8f-9798355a990c.jpeg
+  c-pizza.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/2e273f05-9859-5c1f-a061-b81ac0dd0b6b.jpeg
+  c-jugo.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/402237ba-2239-5b7b-b21c-a8ab461826dc.jpeg
+  c-barra.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/01db1f64-3715-5ed0-8c7d-11be4ba45c0a.jpeg
+  c-fideos.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/127b6e0c-2835-50ce-9d03-0bc58e337f99.jpeg
+  c-empanada.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/2f8ca43b-bb08-5ca1-a8dd-112081f73598.jpeg
+  c-tofu.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/5f125bd8-bd6a-5e32-9ee7-5921c12b57ab.jpeg
+  c-ensaladafrutas.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/f1b224f8-4508-5309-b2b6-2cb2b71a914f.jpeg
+  c-polloasado.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/74a73aef-f820-5e5a-8b0b-56726f70f9bf.jpeg
+  c-cereal.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/f630ac5f-15e6-59e4-b3f3-9a7b15b39d44.jpeg
+  c-esparragos.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/96d0d6f3-b0a7-527d-86ef-3720411f33e4.jpeg
+  c-camaron.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/2ce3d585-35cb-5f4d-b598-9468922345d4.jpeg
+  c-salmon.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/3e9c0fa3-093e-5916-bc2d-48d9cad6c1ce.jpeg
+  c-uvas.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/03516096-732f-5087-b554-c22325a15182.jpeg
+  c-arandanos.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/65f1a74c-d52e-5215-a71a-5f5ea76bd6a1.jpeg
+  c-camote.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/7adbbf17-2738-54a0-aac4-6706084cb1cf.jpeg
+  c-maduro.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/25d0e56a-c050-587f-966a-24a7d371e3ef.jpeg
+  c-carneensalada.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/a3be4a51-bd1c-565d-af91-94d61566f456.jpeg
+  c-estofado.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/1c26aef5-ba0f-5bb8-a34a-105ccb6ebc0e.jpeg
+  c-durazno.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d5fddef8-a325-591c-ae7c-0a24424791a1.jpeg
+  c-sushi.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/932f4826-2917-5fbd-b85a-ce6706303f93.jpeg
+  c-pescadofrito.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/55a99c3a-fba3-525a-b7e6-e01ea294c191.jpeg
+  c-mani.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/253ebd7b-3966-58ae-9c9d-1086f7e2e6c1.jpeg
+  c-yogurmoras.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/379f13fe-eb68-5d78-a969-765ad7bea7f6.jpeg
   f-verduras.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/4a6d9008-544d-5b7b-a81d-e3fd0387b8fa.jpeg
   f-frutas.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/a79f8552-8284-5941-a790-2af14ca6c701.jpeg
   f-mancuerna.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/8283bbbe-91c3-56f0-9f2c-409ac1255da8.png
