@@ -45,6 +45,7 @@ Aplicación nueva en React Native y Expo, que también se instala desde el naveg
 | Lo mismo contra Supabase (`src/servicios/servidor.ts`) | Implementada y verificada contra el proyecto real con personas ficticias, ya borradas |
 | Planificar la semana de cada deportista: biblioteca, sesión propia por fases, borrador, publicar, duplicar, copiar a otra semana o persona, competencia | Implementada y verificada (local) |
 | Planificar por vatios, ritmo, pulso y cadencia (valor o % del umbral); TSS, rTSS, sTSS y hrTSS previstos, ajuste de minutos y meta semanal | Implementada y verificada. Es una previsión desde los umbrales que escribe el entrenador; en `src/dominio/carga.ts` |
+| Plan nutricional desde un PDF con IA: borrador por día y comida, metas, avisos y valores estimados marcados | Implementada. Pantallas, permisos y publicación verificados con una lectura simulada; falta probar la lectura real, que necesita la llave de la IA |
 | Plan nutricional de cada deportista: metas, alergias, biblioteca, comida propia, porciones, copiar días, borrador, publicar | Implementada y verificada (local) |
 | PWA: instalar, abrir sin conexión y actualizarse sola conservando los datos | Implementada y verificada en Chromium; falta en iPhone y Android reales |
 | Planes, registros, mensajes y publicaciones entre teléfonos distintos | Implementada y verificada con cuatro navegadores separados contra el servidor: llega en unos 20 s, guarda sin señal y envía al volver |
