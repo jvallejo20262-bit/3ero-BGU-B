@@ -2,7 +2,7 @@
 import {createClient} from '@supabase/supabase-js';import {randomBytes} from 'node:crypto';
 const url=process.env.SUPABASE_URL,llave=process.env.SUPABASE_SECRET_KEY;if(!url||!llave){console.error('Faltan SUPABASE_URL y SUPABASE_SECRET_KEY.');process.exit(1)}
 const op={auth:{persistSession:false,autoRefreshToken:false}},raiz=createClient(url,llave,op),claves:Record<string,string>={};
-const ok=<T,>(r:{data:T;error:{message:string}|null},t:string)=>{if(r.error)throw new Error(`${t}: ${r.error.message}`);return r.data as NonNullable<T>};
+const ok=(r:{data:any;error:{message:string}|null},t:string)=>{if(r.error)throw new Error(`${t}: ${r.error.message}`);return r.data};
 async function alta(correo:string,codigo:string){const password=randomBytes(12).toString('base64url');ok(await raiz.auth.admin.createUser({email:correo,password,email_confirm:true,user_metadata:{codigo}}),correo);claves[correo]=password;const c=createClient(url!,llave!,op);ok(await c.auth.signInWithPassword({email:correo,password}),correo);return c}
 const adm=await alta('paula@demo.vrc',ok(await raiz.rpc('primer_admin',{p_club:'Club VRC',p_nombre:'Paula Herrera',p_correo:'paula@demo.vrc'}),'club') as string);
 const club=(ok(await adm.rpc('mi_club'),'club') as any[])[0].club_id;
