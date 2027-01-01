@@ -1,7 +1,7 @@
-/* Publicar planes. Comprueba el permiso igual que lo hará la base de datos. Por ahora guarda en este equipo. */
+/* Publicar planes. Comprueba el permiso igual que la base de datos; guarda aquí y la sincronía lo envía. */
 import {atleta,cambiar,comidasDe,comidaHecha,estado,sesionesDe,type Metas} from '../estado/almacen.ts';import {cambiosSemana,trasladar} from '../dominio/planificar.ts';import {hoy,sumar} from '../dominio/fechas.ts';import type {Comida,Plantilla,Sesion} from '../dominio/tipos.ts';
 export const nuevoId=(a:string)=>`${a}-p${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}`;const en=(l:string)=>(f:string)=>f>=l&&f<=sumar(l,6);
-const exige=(a:string,rol:'entrenador'|'nutricionista')=>{const s=estado(),x=atleta(a);if(s.rol!==rol||!x||s.inactivas[a]||(rol==='entrenador'&&x.entrenador!==s.cuenta))throw new Error('No tienes permiso para cambiar este plan.')};
+const exige=(a:string,rol:'entrenador'|'nutricionista')=>{const s=estado(),x=atleta(a);if(s.rol!==rol||!x||s.inactivas[a]||(rol==='entrenador'&&x.entrenador!==s.cuenta)||(rol==='nutricionista'&&s.nutri&&s.nutri[a]!==s.cuenta))throw new Error('No tienes permiso para cambiar este plan.')};
 export const semanaDe=(a:string,l:string)=>sesionesDe(estado(),a).filter(x=>en(l)(x.fecha));
 export const borrador=(a:string,l:string,plan:Sesion[]|null)=>{exige(a,'entrenador');cambiar(s=>{const b={...s.borradores};if(plan)b[`${a}|${l}`]=plan;else delete b[`${a}|${l}`];return{borradores:b}})};
 export function publicar(a:string,l:string,plan:Sesion[]){exige(a,'entrenador');const c=cambiosSemana(semanaDe(a,l),plan,hoy());cambiar(s=>{const b={...s.borradores};delete b[`${a}|${l}`];return{sesiones:{...s.sesiones,...c},borradores:b,novedades:{...s.novedades,[`${a}|entreno`]:hoy()}}})}

@@ -2,13 +2,12 @@
 
 Solo datos ficticios hasta tener la revisión legal de menores y salud.
 
-1. Crear un proyecto en Supabase con la cuenta del club.
-2. Aplicar en orden `migraciones/0001_esquema.sql` y `migraciones/0002_perfiles.sql`.
-3. Cargar personas ficticias, desde `app/`:
-   `SUPABASE_URL=… SUPABASE_SECRET_KEY=… node servidor/sembrar.ts`
-   Crea un club de prueba con administradora, entrenadora, nutricionista y dos deportistas, y muestra una contraseña al azar por persona, una sola vez. No se puede ejecutar dos veces sobre las mismas cuentas.
-4. En `app/.env.local` (no se sube al repositorio):
-   `EXPO_PUBLIC_SUPABASE_URL=…` y `EXPO_PUBLIC_SUPABASE_KEY=…` con la llave **pública**.
-   Con esas dos variables la app deja de usar la demostración.
+- Proyecto **VRC Training**, plan gratuito, región us-east-1. Supabase puede pausar un proyecto gratuito sin uso durante una semana; se reactiva desde su panel.
+- `migraciones/` ya está aplicado en orden (0001, 0002, 0003). Un cambio es siempre un archivo nuevo.
+- `funciones/activar` crea la cuenta cuando el código es válido. No pide sesión porque quien la llama aún no tiene cuenta: la base de datos comprueba el código.
+- `publico.json` tiene la dirección y la llave **pública**; `npm run pwa` las usa. Con `node pwa/construir.mjs carpeta --local` sale una versión sin servidor.
+- Para fundar un club hace falta un código de un solo uso; se guarda solo su huella, en `privado.fundacion`.
+- Datos diarios: `registros` (de un deportista) y `registros_club`. Las tablas detalladas de 0001 (sesiones, recetas…) quedan para reportes; la app todavía no las usa.
+- `sembrar.ts` crea un club ficticio; necesita `SUPABASE_URL` y `SUPABASE_SECRET_KEY` en la terminal.
 
 La llave secreta nunca va en la app, en el repositorio ni en un chat.

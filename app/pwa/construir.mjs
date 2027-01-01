@@ -1,7 +1,8 @@
-/* node pwa/construir.mjs [carpeta]  →  exporta la app web y la deja lista para GitHub Pages en ../vrc */
+/* node pwa/construir.mjs [carpeta] [--local]  (--local: sin servidor, para pruebas)
+     →  exporta la app web y la deja lista para GitHub Pages en ../vrc */
 import {execFileSync} from 'node:child_process';import {createHash} from 'node:crypto';import fs from 'node:fs';import path from 'node:path';
-const raiz=path.resolve(import.meta.dirname,'..'),sal=path.resolve(process.argv[2]??path.join(raiz,'../vrc')),tmp=path.join(raiz,'dist'),h=b=>createHash('sha256').update(b).digest('hex').slice(0,10);
-execFileSync('npx',['expo','export','-p','web','--output-dir',tmp],{cwd:raiz,stdio:['ignore','ignore','inherit'],env:{...process.env,EXPO_OFFLINE:'1'}});
+const raiz=path.resolve(import.meta.dirname,'..'),sal=path.resolve(process.argv.slice(2).find(x=>!x.startsWith('--'))??path.join(raiz,'../vrc')),pub=process.argv.includes('--local')?{url:'',llave:''}:JSON.parse(fs.readFileSync(path.join(raiz,'servidor/publico.json'),'utf8')),tmp=path.join(raiz,'dist'),h=b=>createHash('sha256').update(b).digest('hex').slice(0,10);
+execFileSync('npx',['expo','export','-p','web','--output-dir',tmp,'--clear'],{cwd:raiz,stdio:['ignore','ignore','inherit'],env:{...process.env,EXPO_OFFLINE:'1',EXPO_PUBLIC_SUPABASE_URL:pub.url,EXPO_PUBLIC_SUPABASE_KEY:pub.llave}});
 const MARCA='.hecho-por-construir';if(fs.existsSync(sal)){if(!fs.existsSync(path.join(sal,MARCA)))throw new Error(`${sal} existe y no la creó este programa. No la toco.`);fs.rmSync(sal,{recursive:true})}fs.mkdirSync(sal,{recursive:true});fs.writeFileSync(path.join(sal,MARCA),'');
 const js=path.join(tmp,'_expo/static/js/web'),[b]=fs.readdirSync(js).filter(f=>f.endsWith('.js'));let s=fs.readFileSync(path.join(js,b),'utf8');const A={};
 /* nombres cortos y planos: GitHub Pages ignora las carpetas que empiezan con guion bajo */

@@ -1,4 +1,4 @@
--- VRC Training 2.0 · esquema inicial. Probado en local con PGlite; NO desplegado.
+-- VRC Training 2.0 · esquema inicial. Desplegado en Supabase el 2027-01-01. Los cambios van en una migración nueva.
 -- Regla general: toda fila de un club lleva club_id y el servidor decide quién la ve (RLS).
 -- Fechas de calendario en `date`; instantes en `timestamptz`; distancias en metros; duraciones en segundos.
 create type rol as enum ('superadmin','admin','entrenador','nutricionista','deportista');

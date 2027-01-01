@@ -20,7 +20,7 @@ export function Acceso(){const[i,si]=useState(0),[correo,sc]=useState(''),[clave
      <Campo t="Contraseña" i="lock" value={clave} onChangeText={x=>{sk(x);se({})}} error={err.k} secureTextEntry={!ver} autoCapitalize="none" autoComplete="current-password" textContentType="password" returnKeyType="go" onSubmitEditing={entrar} placeholder="Tu contraseña" derecha={<BotonIcono i="eye" t={ver?'Ocultar contraseña':'Mostrar contraseña'} c={ver?C.texto:C.sec} al={()=>sv(!ver)}/>}/>
      <Boton t="Entrar" al={entrar} cargando={carga}/>
      <Fila s={{justifyContent:'space-between'}}><Toque onPress={()=>{sn('');sh('clave')}}><T v="nota" s={{fontFamily:F.ui3}}>Olvidé mi contraseña</T></Toque><Toque onPress={()=>sh('inv')}><T v="nota" s={{fontFamily:F.ui3}}>Tengo una invitación</T></Toque></Fila>
-    </Animated.View>{acceso.vacio()?<Toque onPress={()=>sh('club')} s={{borderTopWidth:1,borderColor:C.linea,paddingTop:6}}><Fila s={{justifyContent:'space-between'}}><T v="nota" c="#C6CBD4">¿Administras el club?</T><T v="nota" s={{fontFamily:F.ui3}}>Crear mi cuenta</T></Fila></Toque>:<T v="nota" c={C.sec}>El acceso es solo por invitación de tu club.</T>}</View>
+    </Animated.View>{acceso.vacio()?<Toque onPress={()=>sh('club')} s={{borderTopWidth:1,borderColor:C.linea,paddingTop:6}}><Fila s={{justifyContent:'space-between'}}><T v="nota" c="#C6CBD4">¿Administras el club?</T><T v="nota" s={{fontFamily:F.ui3}}>Crear mi club</T></Fila></Toque>:<T v="nota" c={C.sec}>El acceso es solo por invitación de tu club.</T>}</View>
   </ScrollView></KeyboardAvoidingView>
   <Activar abierta={hoja==='inv'} cerrar={()=>sh(null)}/>
   <CrearClub abierta={hoja==='club'} cerrar={()=>sh(null)}/>

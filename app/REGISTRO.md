@@ -14,7 +14,7 @@ Aplicación nueva en React Native y Expo, que también se instala desde el naveg
 | Carpeta nueva `app/`, sin tocar la demo | No se pierde nada y se puede volver atrás |
 | React Native + Expo + TypeScript | Una base para iPhone y Android con GPS, salud y avisos nativos |
 | El rol nunca se elige al entrar | Lo entrega el servicio de acceso (`src/servicios/acceso.ts`); quien tiene varios cambia desde su cuenta |
-| Permisos en PostgreSQL (RLS), no solo en pantalla | `servidor/migraciones/0001_esquema.sql`, con pruebas; aún sin desplegar |
+| Permisos en PostgreSQL (RLS), no solo en pantalla | `servidor/migraciones/0001_esquema.sql`, con pruebas; desplegado |
 | «Pista» de tres carriles y «señales en rango» | Muestra cumplimiento y rango personal sin inventar una puntuación de recuperación |
 | Carga = minutos × esfuerzo percibido (Foster) | Método conocido y explicado en «Cómo se lee» |
 | La administración no ve salud, nutrición ni mensajes | Mínimo dato necesario |
@@ -30,7 +30,7 @@ Aplicación nueva en React Native y Expo, que también se instala desde el naveg
 |---|---|
 | Acceso con correo y contraseña, error, cierre, sesión recordada | Implementada y verificada (local) |
 | Rol automático y cambio entre roles propios (quien recibe dos roles) | Implementada y verificada (local) |
-| Recuperar contraseña, correo de invitación | Pendiente de desarrollo (necesita servidor) |
+| Recuperar contraseña, correo de invitación | Pendiente: necesita un servicio de correo propio; el incluido en Supabase solo escribe al equipo del proyecto |
 | Inicio del deportista, avisos, registro diario, agua, comidas | Implementada y verificada (local) |
 | Semana, mes, historial, detalle por fases, registrar, plan frente a realidad | Implementada y verificada (local) |
 | Comunidad: me gusta, comentarios, reto del club | Implementada y verificada (local). Publicar: administración y profesionales. Moderar: pendiente |
@@ -38,15 +38,15 @@ Aplicación nueva en React Native y Expo, que también se instala desde el naveg
 | Entrenador: avisos, hoy, matriz semanal, ficha | Implementada y verificada (local) |
 | Nutricionista: comidas, alergias, hidratación, solicitudes, ficha | Implementada y verificada (local) |
 | Administración: identidad, personas, grupos | Implementada y verificada (local) |
-| Mensajes entre deportista y profesional | Implementada y verificada (local, un solo equipo) |
-| Esquema de datos y permisos por club y rol | Probado en PostgreSQL local; pendiente de desplegar |
+| Mensajes entre deportista y profesional | Implementada y verificada entre teléfonos distintos |
+| Esquema de datos y permisos por club y rol | Desplegado en Supabase y probado por rol |
 | Crear perfiles: administrador (cualquier rol) y entrenador (solo deportistas), código de un solo uso, activar con contraseña propia, renovar, anular, pausar, asignar entrenador | Implementada y verificada (local) |
 | Editar el propio perfil | Implementada y verificada (local) |
-| Lo mismo contra Supabase (`src/servicios/servidor.ts`) | Implementada pendiente de credenciales: reglas probadas en PostgreSQL local, nunca contra un proyecto Supabase |
+| Lo mismo contra Supabase (`src/servicios/servidor.ts`) | Implementada y verificada contra el proyecto real con personas ficticias, ya borradas |
 | Planificar la semana de cada deportista: biblioteca, sesión propia por fases, borrador, publicar, duplicar, copiar a otra semana o persona, competencia | Implementada y verificada (local) |
 | Plan nutricional de cada deportista: metas, alergias, biblioteca, comida propia, porciones, copiar días, borrador, publicar | Implementada y verificada (local) |
 | PWA: instalar, abrir sin conexión y actualizarse sola conservando los datos | Implementada y verificada en Chromium; falta en iPhone y Android reales |
-| Planes, registros, mensajes y publicaciones entre teléfonos distintos | Pendiente de desarrollo: necesita el servidor |
+| Planes, registros, mensajes y publicaciones entre teléfonos distintos | Implementada y verificada con cuatro navegadores separados contra el servidor: llega en unos 20 s, guarda sin señal y envía al volver |
 | GPS en directo, avisos push, VRC AI, subir fotos | Pendiente de desarrollo |
 | Apple Salud, Health Connect, Garmin, Strava, Polar, COROS, Suunto | Pendiente de aprobación del proveedor; la app no finge conexiones |
 
@@ -68,7 +68,7 @@ Las actualizaciones se buscan al abrir y al volver a la app, y se aplican al abr
 
 ## Dependencias pendientes
 
-1. Conectar la cuenta de Supabase. Autorizado por el dueño del proyecto **solo con datos ficticios**. Pasos en `servidor/LEEME.md`.
+1. Hecho: servidor conectado, **solo con datos ficticios**. Detalles en `servidor/LEEME.md`. Falta la pantalla para que el deportista comparta su calendario con nutrición (el permiso ya existe en la base).
 2. Cuentas de desarrollador de Apple y de Google, a nombre del club o de la empresa.
 3. Revisión legal del consentimiento de menores y de datos de salud antes de usar datos reales.
 4. Solicitudes de acceso a cada proveedor de relojes.
@@ -76,5 +76,5 @@ Las actualizaciones se buscan al abrir y al volver a la app, y se aplican al abr
 
 ## Archivos
 
-- `src/dominio` reglas sin interfaz · `src/datos` biblioteca de sesiones y recetas · `src/estado` estado local · `src/servicios` acceso
+- `src/dominio` reglas sin interfaz · `src/datos` biblioteca de sesiones y recetas · `src/estado` estado local · `src/servicios` acceso, planes y sincronía
 - `src/ui` tema, componentes y gráficos · `src/pantallas` pantallas · `pwa` instalación y actualizaciones · `servidor` base de datos · `pruebas` pruebas
