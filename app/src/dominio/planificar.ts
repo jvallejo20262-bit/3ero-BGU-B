@@ -1,17 +1,17 @@
 /* Reglas para armar y publicar semanas. Sin interfaz ni almacenamiento. */
-import type {Bloque,Comida,Plantilla,Sesion} from './tipos.ts';import {diaSemana,entre,sumar} from './fechas.ts';
+import type {Bloque,Comida,Plantilla,Sesion} from './tipos.ts';import {diaSemana,entre,sumar} from './fechas.ts';import {relativo,revisarMetas} from './carga.ts';import type {Umbrales} from './tipos.ts';
 export const minutos=(p:Plantilla)=>p.bloques.reduce((a,b)=>a+b.min,0);
 /** Ordena por fase sin perder el orden dentro de cada una y calcula la duración. */
 export const ordenar=<P extends Plantilla>(p:P):P=>{const bloques=[0,1,2].flatMap(f=>p.bloques.filter(b=>b.fase===f));return{...p,bloques,min:bloques.reduce((a,b)=>a+b.min,0)}};
-/** Los ritmos y potencias son de cada persona: al reutilizar una sesión se dejan en blanco. */
-export const sinObjetivos=<P extends Plantilla>(p:P):P=>({...p,bloques:p.bloques.map(b=>({...b,objetivo:''}))});
+/** Los valores son de cada persona: al pasar a otra quedan en % de su umbral, o en blanco si no se conoce. */
+export const sinObjetivos=<P extends Plantilla>(p:P,U:Umbrales={}):P=>({...p,bloques:relativo(p,U,true).bloques.map(b=>({...b,objetivo:''}))});
 export const bloqueVacio=(fase:number):Bloque=>({nombre:'',series:'',intensidad:'',descanso:'',nota:'',fase,min:10,zona:fase===1?3:1,objetivo:''});
-export function revisarSesion(p:Plantilla):string|null{if(!p.nombre.trim())return'Escribe el nombre de la sesión.';if(!p.bloques.some(b=>b.fase===1))return'Falta al menos un ejercicio en el bloque principal.';const i=p.bloques.findIndex(b=>!b.nombre.trim());if(i>=0)return'Hay un ejercicio sin nombre.';if(p.bloques.some(b=>!(b.min>0)))return'Cada ejercicio necesita minutos.';if(minutos(p)>720)return'La sesión supera las 12 horas.';return null}
+export function revisarSesion(p:Plantilla):string|null{if(!p.nombre.trim())return'Escribe el nombre de la sesión.';if(!p.bloques.some(b=>b.fase===1))return'Falta al menos un ejercicio en el bloque principal.';const i=p.bloques.findIndex(b=>!b.nombre.trim());if(i>=0)return'Hay un ejercicio sin nombre.';if(p.bloques.some(b=>!(b.min>0)))return'Cada ejercicio necesita minutos.';const m=p.bloques.map(revisarMetas).find(Boolean);if(m)return m;if(minutos(p)>720)return'La sesión supera las 12 horas.';return null}
 export const avisosSesion=(p:Plantilla)=>[...(!p.bloques.some(b=>b.fase===0)?['No tiene calentamiento.']:[]),...(!p.bloques.some(b=>b.fase===2)?['No tiene vuelta a la calma.']:[])];
 /** Qué cambia al publicar. Lo ya hecho y los días pasados no se tocan. null = quitar. */
 export function cambiosSemana(actual:Sesion[],plan:Sesion[],hoy:string):Record<string,Sesion|null>{const o:Record<string,Sesion|null>={},fijas=new Set(actual.filter(s=>s.real||s.fecha<hoy).map(s=>s.id));for(const s of actual)if(!fijas.has(s.id)&&!plan.some(p=>p.id===s.id&&p.fecha>=hoy))o[s.id]=null;for(const p of plan)if(p.fecha>=hoy&&!fijas.has(p.id)){const{real:_,...r}=p;o[p.id]=r}return o}
 /** Lleva las sesiones a otra semana conservando el día. */
-export const trasladar=(plan:Sesion[],atleta:string,lunes:string,id:()=>string,mismo:boolean):Sesion[]=>plan.map(({real:_,...s})=>({...(mismo?s:sinObjetivos(s)),id:id(),atleta,fecha:sumar(lunes,diaSemana(s.fecha))}));
+export const trasladar=(plan:Sesion[],atleta:string,lunes:string,id:()=>string,mismo:boolean,U:Umbrales={}):Sesion[]=>plan.map(({real:_,...s})=>({...(mismo?s:sinObjetivos(s,U)),id:id(),atleta,fecha:sumar(lunes,diaSemana(s.fecha))}));
 export const semanasEntre=(a:string,b:string)=>Math.round(entre(a,b)/7);
 /* ───── nutrición ───── */
 export const SIN:Comida={nombre:'',ingredientes:[],kcal:0,p:0,c:0,g:0,foto:null};
