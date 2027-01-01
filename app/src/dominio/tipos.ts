@@ -1,0 +1,10 @@
+export type Rol='admin'|'entrenador'|'nutricionista'|'deportista';
+export type Fase=0|1|2|3; // calentamiento, principal, vuelta a la calma, recuperación entre series
+export type Bloque={nombre:string;series:string;intensidad:string;descanso:string;nota:string;fase:number;min:number;zona:number;objetivo:string};
+export type Plantilla={nombre:string;tipo:string;deporte:string;min:number;km:number;rpe:number;bloques:Bloque[]};
+export type Real={min:number;km:number;rpe:number;origen:'manual'|'ejemplo'};
+export type Sesion=Plantilla&{id:string;atleta:string;fecha:string;real?:Real};
+export type Comida={nombre:string;ingredientes:string[];kcal:number;p:number;c:number;g:number;foto:string|null};
+export type Clave='sueno'|'pulso'|'vfc'|'energia'|'estres';
+export type Atleta={id:string;nombre:string;edad:number;deporte:string;prueba:string;meta:string;evento:string;alergias:string[];entrenador:string;agua:number;aguaHoy:number;dolor:{zona:string;nivel:number};historial:Record<Clave,number[]>;objetivo:{nombre:string;desde:number;hoy:number;hasta:number;unidad:string;tipo:string};macros:{p:number;c:number;g:number};plan:(Plantilla|null)[];comidas:Comida[][];semilla:number};
+export type Bienestar={energia:number;estres:number;dolor:number;zona:string};

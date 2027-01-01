@@ -1,0 +1,66 @@
+Recursos gráficos de VRC TRAINING
+
+b-*.webp  Ilustraciones anatómicas de js-rich-body-highlighter (licencia MIT, texto abajo), redimensionadas.
+
+Fotografías (f-*.webp y c-*.webp)  Fotos reales de Wikimedia Commons en dominio público, tomadas del conjunto PD12M de Spawning. Solo se recortaron y redimensionaron.
+  f-pista.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/ab1c1d9f-7b69-5e99-aade-deb9c1b476f4.jpeg
+  f-correr.webp  https://creativecommons.org/publicdomain/mark/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/366e259c-2f9e-51ca-b8b9-c789995e6be6.jpeg
+  f-bici.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/c5560f63-0704-5ab7-ade6-500167795154.jpeg
+  f-ruta.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/b669475a-f2a8-5dbf-add9-11497c5ad3cc.jpeg
+  f-nado.webp  https://creativecommons.org/publicdomain/mark/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d613fddf-012e-5fe1-b06b-916c8f0acb21.jpeg
+  f-agua.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/944648e0-ac6a-5a6b-acd7-151d932f6218.jpeg
+  f-gym.webp  https://creativecommons.org/publicdomain/mark/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/4f7febd4-effc-55aa-846e-48b703711b6f.jpeg
+  f-lago.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/1358857e-ac9e-5bd2-b10c-4901707aa655.jpeg
+  f-calma.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/925c5975-cd92-5f1f-83b6-41c20ff50062.jpeg
+  f-camino.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/989e7fd8-aec3-5622-9ad0-86ef5bc24786.jpeg
+  c-avena.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/6d27bbce-e0fc-5083-915d-e7d4ecb65c3d.jpeg
+  c-panhuevo.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/2a6b6a48-fddd-50e9-9c74-78d9f025ca01.jpeg
+  c-verde.webp  https://creativecommons.org/publicdomain/mark/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/6e74e823-58ea-54e1-8159-37b9978829c6.jpeg
+  c-yogurfresa.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d49b6254-e170-5531-984b-db811e30840c.jpeg
+  c-banano.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/96921394-084f-5360-9f5e-606b31efb179.jpeg
+  c-frutillas.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/361ff642-4909-5ca5-ac69-8abd89b7a360.jpeg
+  c-choclo.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/66f5324c-e4e0-50c5-bb89-b239d73aa048.jpeg
+  c-almendras.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/729e1706-b3f0-5e33-8671-8585e9d0cec8.jpeg
+  c-manzana.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/208dbd4a-4b33-58ef-aa90-24a2768647a6.jpeg
+  c-arrozpollo.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/c89139fa-1261-5ec9-ac36-ef1bcd34c6ad.jpeg
+  c-pasta.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/75ea9607-f9c7-5dbb-a9bc-d3cd5322d799.jpeg
+  c-pescado.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/3e9c0fa3-093e-5916-bc2d-48d9cad6c1ce.jpeg
+  c-aguacate.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/0c778589-4f1b-5a2c-aa2c-32ecaa8cce3e.jpeg
+  c-pollo.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d81f7471-14ad-5b18-b89d-1260db56e767.jpeg
+  c-sandwich.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/ff6fc476-172d-5ed8-b2a8-2e7707af4877.jpeg
+  c-pina.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d5021b81-a880-5ae3-90c1-f2969f2a08b0.jpeg
+  c-granola.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/379f13fe-eb68-5d78-a969-765ad7bea7f6.jpeg
+  c-tortilla.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/c06e2816-7ae0-52ae-80d1-569d302e8b80.jpeg
+  c-sopa.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/6b2681a7-46e0-5b4e-9746-3248624fe27f.jpeg
+  c-atun.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/649b24c4-a298-59b5-96ed-6fa96c7603e8.jpeg
+  c-pollobrocoli.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/5b9e82dd-9670-5e1c-8b87-98701e4c3e1d.jpeg
+  c-carne.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/d930e0cd-44d6-5fdd-bfd9-bd50fc683b30.jpeg
+  f-verduras.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/4a6d9008-544d-5b7b-a81d-e3fd0387b8fa.jpeg
+  f-frutas.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/a79f8552-8284-5941-a790-2af14ca6c701.jpeg
+  f-mancuerna.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/8283bbbe-91c3-56f0-9f2c-409ac1255da8.png
+  f-discos.webp  https://creativecommons.org/publicdomain/zero/1.0/  https://pd12m.s3.us-west-2.amazonaws.com/images/6e865ac4-7227-5998-b8c7-0ff909c58586.jpeg
+
+Resto de imágenes  Renders propios. La figura humana parte de la malla y el esqueleto de MakeHuman / MPFB2, publicados como CC0 1.0 (dominio público), incluidos en el paquete Anny de NAVER.
+
+----------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 js-rich-body-highlighter contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

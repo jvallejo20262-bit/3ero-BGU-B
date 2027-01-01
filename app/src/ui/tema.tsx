@@ -1,0 +1,10 @@
+import {createContext,useContext,type ReactNode} from 'react';import {Platform,type TextStyle} from 'react-native';import {legible,tinta,mezcla} from '../dominio/color.ts';import {useEstado} from '../estado/almacen.ts';
+/* Fuente única de estilo. Ninguna pantalla escribe colores ni tamaños sueltos. */
+export const C={fondo:'#080A0D',fondo2:'#101319',sup:'#191D25',sup2:'#242A35',linea:'#2B323E',gris:'#454E5D',vrc:'#FF572E',bien:'#B7F36B',info:'#6195FF',aviso:'#FFB547',alerta:'#FF5252',texto:'#F6F7FA',sec:'#A0A7B3',negro:'#080A0D'};
+export const E={xs:4,s:8,m:12,l:16,xl:24,xxl:32},R={s:8,m:14,l:22},ms={toque:150,cambio:260,celebra:900};
+export const F={titulo:'SpaceGrotesk_700Bold',titulo2:'SpaceGrotesk_600SemiBold',ui:'Inter_400Regular',ui2:'Inter_500Medium',ui3:'Inter_600SemiBold',num:'BarlowCondensed_600SemiBold'};
+export const V={portada:{fontFamily:F.titulo,fontSize:36,lineHeight:39,letterSpacing:-1.2},titulo:{fontFamily:F.titulo,fontSize:25,lineHeight:30,letterSpacing:-.7},seccion:{fontFamily:F.titulo2,fontSize:18,lineHeight:23,letterSpacing:-.3},fuerte:{fontFamily:F.ui3,fontSize:15,lineHeight:21},cuerpo:{fontFamily:F.ui,fontSize:15,lineHeight:22},nota:{fontFamily:F.ui2,fontSize:13,lineHeight:18},num:{fontFamily:F.num,fontSize:24,lineHeight:27},gigante:{fontFamily:F.num,fontSize:52,lineHeight:52,letterSpacing:-.5}} satisfies Record<string,TextStyle>;
+export type Variante=keyof typeof V;
+type Tema={marca:string;tinta:string;suave:string};const X=createContext<Tema>({marca:C.vrc,tinta:C.negro,suave:'#2A1B17'});
+export function Tema({children}:{children:ReactNode}){const m=legible(useEstado().club.color,C.sup);return<X.Provider value={{marca:m,tinta:tinta(m),suave:mezcla(C.fondo2,m,.16)}}>{children}</X.Provider>}
+export const useTema=()=>useContext(X);export const web=Platform.OS==='web';
