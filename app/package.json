@@ -9,7 +9,7 @@
     "android": "expo start --android",
     "tipos": "tsc --noEmit",
     "prueba": "node --test pruebas/*.test.ts",
-    "vista": "expo export -p web"
+    "pwa": "node pwa/construir.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/barlow-condensed": "^0.4.1",

@@ -1,11 +1,11 @@
 # VRC Training 2.0 · Registro
 
-Aplicación nueva en React Native y Expo. La demo anterior (`../vrc-training.html`) sigue intacta.
+Aplicación nueva en React Native y Expo, que también se instala desde el navegador (PWA). La demo anterior (`../vrc-training.html`) sigue intacta.
 
 ## Cómo abrirla
 
 - `npm install` y `npx expo start`. Con un teléfono: un cliente de desarrollo o Expo Go si admite la versión de Expo.
-- `npm run tipos` revisa tipos. `npm run prueba` prueba reglas y permisos. `npm run vista` genera una **vista previa web, solo para revisar**: el producto es la app nativa.
+- `npm run tipos` revisa tipos. `npm run prueba` prueba reglas y permisos. `npm run pwa` genera en `../vrc` la app instalable que sirve GitHub Pages.
 
 ## Decisiones
 
@@ -24,16 +24,16 @@ Aplicación nueva en React Native y Expo. La demo anterior (`../vrc-training.htm
 
 ## Estado de las funciones
 
-**Implementada y verificada** quiere decir probada en navegador a 360, 390 y 1280 px con datos ficticios locales. Falta probar en teléfonos.
+**Implementada y verificada** quiere decir probada en navegador a 360, 390 y 1280 px. Falta probar en teléfonos.
 
 | Función | Estado |
 |---|---|
-| Acceso con correo y contraseña, error, cierre, sesión recordada | Implementada y verificada con cuentas de demostración |
+| Acceso con correo y contraseña, error, cierre, sesión recordada | Implementada y verificada (local) |
 | Rol automático y cambio entre roles propios (quien recibe dos roles) | Implementada y verificada (local) |
 | Recuperar contraseña, correo de invitación | Pendiente de desarrollo (necesita servidor) |
 | Inicio del deportista, avisos, registro diario, agua, comidas | Implementada y verificada (local) |
 | Semana, mes, historial, detalle por fases, registrar, plan frente a realidad | Implementada y verificada (local) |
-| Comunidad: me gusta, comentarios, reto del club | Implementada y verificada (local). Publicar y moderar: pendiente |
+| Comunidad: me gusta, comentarios, reto del club | Implementada y verificada (local). Publicar: administración y profesionales. Moderar: pendiente |
 | Progreso, medallas, marcas | Implementada y verificada (local) |
 | Entrenador: avisos, hoy, matriz semanal, ficha | Implementada y verificada (local) |
 | Nutricionista: comidas, alergias, hidratación, solicitudes, ficha | Implementada y verificada (local) |
@@ -43,7 +43,10 @@ Aplicación nueva en React Native y Expo. La demo anterior (`../vrc-training.htm
 | Crear perfiles: administrador (cualquier rol) y entrenador (solo deportistas), código de un solo uso, activar con contraseña propia, renovar, anular, pausar, asignar entrenador | Implementada y verificada (local) |
 | Editar el propio perfil | Implementada y verificada (local) |
 | Lo mismo contra Supabase (`src/servicios/servidor.ts`) | Implementada pendiente de credenciales: reglas probadas en PostgreSQL local, nunca contra un proyecto Supabase |
-| Constructor de sesiones y de planes en 2.0 | Pendiente de desarrollo (existe en la demo anterior) |
+| Planificar la semana de cada deportista: biblioteca, sesión propia por fases, borrador, publicar, duplicar, copiar a otra semana o persona, competencia | Implementada y verificada (local) |
+| Plan nutricional de cada deportista: metas, alergias, biblioteca, comida propia, porciones, copiar días, borrador, publicar | Implementada y verificada (local) |
+| PWA: instalar, abrir sin conexión y actualizarse sola conservando los datos | Implementada y verificada en Chromium; falta en iPhone y Android reales |
+| Planes, registros, mensajes y publicaciones entre teléfonos distintos | Pendiente de desarrollo: necesita el servidor |
 | GPS en directo, avisos push, VRC AI, subir fotos | Pendiente de desarrollo |
 | Apple Salud, Health Connect, Garmin, Strava, Polar, COROS, Suunto | Pendiente de aprobación del proveedor; la app no finge conexiones |
 
@@ -55,7 +58,13 @@ Aplicación nueva en React Native y Expo. La demo anterior (`../vrc-training.htm
 4. Un menor exige el correo de su representante. El consentimiento legal sigue pendiente.
 5. Un perfil nuevo no trae datos inventados: se ve «Faltan datos» y «Sin plan».
 
-Las contraseñas de la demo se guardan con PBKDF2; con servidor las gestiona Supabase Auth.
+Sin servidor, las contraseñas se guardan en el equipo con PBKDF2; con servidor las gestiona Supabase Auth.
+
+## Sin demostración
+
+Se quitaron las cuentas, personas y registros de ejemplo. La primera vez, quien administra crea su club y su contraseña. No hay contraseñas de fábrica: el repositorio es público.
+
+Las actualizaciones se buscan al abrir y al volver a la app, y se aplican al abrir o en segundo plano. Nunca con una ventana de edición abierta.
 
 ## Dependencias pendientes
 
@@ -67,5 +76,5 @@ Las contraseñas de la demo se guardan con PBKDF2; con servidor las gestiona Sup
 
 ## Archivos
 
-- `src/dominio` reglas sin interfaz · `src/datos` datos ficticios · `src/estado` estado local · `src/servicios` acceso
-- `src/ui` tema, componentes y gráficos · `src/pantallas` pantallas · `servidor` base de datos · `pruebas` pruebas
+- `src/dominio` reglas sin interfaz · `src/datos` biblioteca de sesiones y recetas · `src/estado` estado local · `src/servicios` acceso
+- `src/ui` tema, componentes y gráficos · `src/pantallas` pantallas · `pwa` instalación y actualizaciones · `servidor` base de datos · `pruebas` pruebas
