@@ -1,9 +1,25 @@
-/* Puerta única de acceso. La app no sabe si detrás hay un servidor o la demostración.
-   El rol nunca se elige: lo entrega quien valida la cuenta. */
-import type {Rol} from '../dominio/tipos.ts';import {CUENTAS,CLAVE_DEMO} from '../datos/demo.ts';
+/* Puerta única de acceso y perfiles. La app no sabe si detrás hay un servidor o la demostración.
+   El rol nunca se elige al entrar: lo entrega quien valida la cuenta. */
+import type {Rol} from '../dominio/tipos.ts';import {CLAVE_DEMO,CUENTAS,DEMO} from '../datos/demo.ts';import {cambiar,cuentas,estado,profes,atletaVacio,atletas,type Perfil} from '../estado/almacen.ts';import {puedeCrear,revisar,edadEn,fechaNacimiento,type NuevoPerfil} from '../dominio/perfil.ts';import {codigoNuevo,coincide,guardarClave,huellaCodigo} from './claves.ts';import {hoy,sumar} from '../dominio/fechas.ts';import {accesoServidor} from './servidor.ts';
 export type Resultado={ok:true;cuenta:string;roles:Rol[]}|{ok:false;motivo:string};
-export interface Acceso{readonly demo:boolean;entrar(correo:string,clave:string):Promise<Resultado>;recuperar(correo:string):Promise<{ok:boolean;texto:string}>}
-const espera=(ms:number)=>new Promise(r=>setTimeout(r,ms));
-export const acceso:Acceso={demo:true,
- async entrar(correo,clave){await espera(450);const c=CUENTAS.find(x=>x.correo===correo.trim().toLowerCase());return c&&clave===CLAVE_DEMO?{ok:true,cuenta:c.id,roles:c.roles}:{ok:false,motivo:'El correo o la contraseña no coinciden.'}},
- async recuperar(){await espera(300);return{ok:false,texto:'Esta versión no tiene servidor de correo, así que no envía nada. Usa una cuenta de demostración.'}}};
+export interface Acceso{readonly demo:boolean;entrar(correo:string,clave:string):Promise<Resultado>;activar(correo:string,codigo:string,clave:string):Promise<Resultado>;recuperar(correo:string):Promise<{ok:boolean;texto:string}>;salir():Promise<void>;
+ /** null: sin sesión; undefined: no se pudo comprobar */ sesion():Promise<{cuenta:string;roles:Rol[]}|null|undefined>;
+ /** devuelve el código, que se muestra una sola vez */ crearPerfil(p:NuevoPerfil):Promise<string>;renovar(id:string):Promise<string>;anular(id:string):Promise<void>;pausar(p:{id:string;atleta?:string},v:boolean):Promise<void>;asignar(atleta:string,entrenador:string):Promise<void>}
+const espera=(ms:number)=>new Promise(r=>setTimeout(r,ms)),norm=(x:string)=>x.trim().toLowerCase(),poner=(id:string,x:Partial<Perfil>)=>cambiar(s=>({perfiles:s.perfiles.map(p=>p.id===id?{...p,...x}:p)}));
+const pausada=(c:{id:string;atleta?:string})=>{const s=estado();return!!s.inactivas[c.id]||!!(c.atleta&&s.inactivas[c.atleta])};
+const soloAdmin=()=>{if(estado().rol!=='admin')throw new Error('Solo la administración puede hacer eso.')};
+const pendiente=(id:string)=>{const s=estado(),p=s.perfiles.find(x=>x.id===id);if(!p||p.estado!=='invitado'||!(s.rol==='admin'||(s.rol==='entrenador'&&p.creadoPor===s.cuenta)))throw new Error('No tienes permiso para cambiar esa invitación.');return p};
+const demo:Acceso={demo:true,
+ async entrar(correo,clave){const m=norm(correo),fija=CUENTAS.find(x=>x.correo===m),p=estado().perfiles.find(x=>x.correo===m&&x.estado==='activo');await espera(300);const bien=fija?clave===CLAVE_DEMO:p?.clave?await coincide(clave,p.clave):false,c=fija??p;if(!bien||!c)return{ok:false,motivo:'El correo o la contraseña no coinciden.'};if(pausada(c))return{ok:false,motivo:'Tu cuenta está pausada. Habla con tu administrador.'};return{ok:true,cuenta:c.id,roles:c.roles}},
+ async activar(correo,codigo,clave){const m=norm(correo),h=huellaCodigo(codigo),p=estado().perfiles.find(x=>x.correo===m&&x.estado==='invitado'&&x.codigo===h&&(x.vence??'')>=hoy());if(!p)return{ok:false,motivo:'El código no es válido, venció o no corresponde a ese correo.'};if(pausada(p))return{ok:false,motivo:'Tu cuenta está pausada. Habla con tu administrador.'};const k=await guardarClave(clave);poner(p.id,{estado:'activo',clave:k,codigo:undefined,vence:undefined});return{ok:true,cuenta:p.id,roles:p.roles}},
+ async recuperar(){await espera(300);return{ok:false,texto:'Esta versión no tiene servidor de correo, así que no envía nada. Usa una cuenta de demostración.'}},
+ async salir(){},async sesion(){const s=estado(),c=cuentas(s).find(x=>x.id===s.cuenta);return c&&!pausada(c)?{cuenta:c.id,roles:c.roles}:null},
+ async crearPerfil(p){const s=estado();if(!puedeCrear(s.rol,p.roles))throw new Error('No tienes permiso para crear ese perfil.');const e=Object.values(revisar(p,hoy()))[0];if(e)throw new Error(e);const correo=norm(p.correo);if(CUENTAS.some(x=>x.correo===correo)||s.perfiles.some(x=>x.correo===correo))throw new Error('Ese correo ya tiene un perfil en el club.');
+  const c=codigoNuevo(),k=Date.now().toString(36)+Math.random().toString(36).slice(2,6),d=p.roles.includes('deportista'),id='x'+k,at=d?'n'+k:undefined,ent=s.rol==='entrenador'?s.cuenta!:p.entrenador;if(ent&&!profes(s).some(x=>x.id===ent&&x.roles.includes('entrenador')))throw new Error('Ese entrenador no está en el club.');
+  const nuevo:Perfil={id,nombre:p.nombre.trim(),correo,roles:p.roles,area:p.area.trim(),atleta:at,creadoPor:s.cuenta!,estado:'invitado',codigo:huellaCodigo(c),vence:sumar(hoy(),7)};
+  cambiar(s=>({perfiles:[...s.perfiles,nuevo],nuevos:at?[...s.nuevos,atletaVacio({id:at,nombre:nuevo.nombre,deporte:p.deporte,prueba:p.prueba.trim(),edad:edadEn(fechaNacimiento(p.nacimiento)!,hoy()),representante:norm(p.representante),entrenador:ent,alergias:[]})]:s.nuevos}));return c},
+ async renovar(id){pendiente(id);const c=codigoNuevo();poner(id,{codigo:huellaCodigo(c),vence:sumar(hoy(),7)});return c},
+ async anular(id){const p=pendiente(id);cambiar(s=>({perfiles:s.perfiles.filter(x=>x.id!==id),nuevos:s.nuevos.filter(x=>x.id!==p.atleta)}))},
+ async pausar(p,v){soloAdmin();const s=estado();if(v&&p.id===s.cuenta)throw new Error('No puedes pausar tu propia cuenta.');const k=p.atleta??p.id;cambiar(s=>({inactivas:{...s.inactivas,[k]:v}}))},
+ async asignar(a,e){soloAdmin();const s=estado();if(!atletas(s).some(x=>x.id===a)||!profes(s).some(x=>x.id===e&&x.roles.includes('entrenador')))throw new Error('Esa asignación no es posible.');cambiar(s=>({asignado:{...s.asignado,[a]:e}}))}};
+export const acceso:Acceso=DEMO?demo:accesoServidor(process.env.EXPO_PUBLIC_SUPABASE_URL!,process.env.EXPO_PUBLIC_SUPABASE_KEY!);

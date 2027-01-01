@@ -29,7 +29,7 @@ Aplicación nueva en React Native y Expo. La demo anterior (`../vrc-training.htm
 | Función | Estado |
 |---|---|
 | Acceso con correo y contraseña, error, cierre, sesión recordada | Implementada y verificada con cuentas de demostración |
-| Rol automático y cambio entre roles propios | Implementada y verificada (local) |
+| Rol automático y cambio entre roles propios (quien recibe dos roles) | Implementada y verificada (local) |
 | Recuperar contraseña, correo de invitación | Pendiente de desarrollo (necesita servidor) |
 | Inicio del deportista, avisos, registro diario, agua, comidas | Implementada y verificada (local) |
 | Semana, mes, historial, detalle por fases, registrar, plan frente a realidad | Implementada y verificada (local) |
@@ -37,16 +37,29 @@ Aplicación nueva en React Native y Expo. La demo anterior (`../vrc-training.htm
 | Progreso, medallas, marcas | Implementada y verificada (local) |
 | Entrenador: avisos, hoy, matriz semanal, ficha | Implementada y verificada (local) |
 | Nutricionista: comidas, alergias, hidratación, solicitudes, ficha | Implementada y verificada (local) |
-| Administración: identidad, personas, grupos, invitaciones anotadas | Implementada y verificada (local) |
+| Administración: identidad, personas, grupos | Implementada y verificada (local) |
 | Mensajes entre deportista y profesional | Implementada y verificada (local, un solo equipo) |
 | Esquema de datos y permisos por club y rol | Probado en PostgreSQL local; pendiente de desplegar |
+| Crear perfiles: administrador (cualquier rol) y entrenador (solo deportistas), código de un solo uso, activar con contraseña propia, renovar, anular, pausar, asignar entrenador | Implementada y verificada (local) |
+| Editar el propio perfil | Implementada y verificada (local) |
+| Lo mismo contra Supabase (`src/servicios/servidor.ts`) | Implementada pendiente de credenciales: reglas probadas en PostgreSQL local, nunca contra un proyecto Supabase |
 | Constructor de sesiones y de planes en 2.0 | Pendiente de desarrollo (existe en la demo anterior) |
 | GPS en directo, avisos push, VRC AI, subir fotos | Pendiente de desarrollo |
 | Apple Salud, Health Connect, Garmin, Strava, Polar, COROS, Suunto | Pendiente de aprobación del proveedor; la app no finge conexiones |
 
+## Cómo funcionan los perfiles
+
+1. El administrador o el entrenador crea el perfil y recibe un código. Solo se guarda su huella.
+2. La persona entra por «Tengo una invitación», escribe correo y código y crea su contraseña.
+3. Sin código vigente para ese mismo correo, el servidor rechaza cualquier registro.
+4. Un menor exige el correo de su representante. El consentimiento legal sigue pendiente.
+5. Un perfil nuevo no trae datos inventados: se ve «Faltan datos» y «Sin plan».
+
+Las contraseñas de la demo se guardan con PBKDF2; con servidor las gestiona Supabase Auth.
+
 ## Dependencias pendientes
 
-1. Autorización para crear el servidor (Supabase u otro) y elegir región de datos.
+1. Conectar la cuenta de Supabase. Autorizado por el dueño del proyecto **solo con datos ficticios**. Pasos en `servidor/LEEME.md`.
 2. Cuentas de desarrollador de Apple y de Google, a nombre del club o de la empresa.
 3. Revisión legal del consentimiento de menores y de datos de salud antes de usar datos reales.
 4. Solicitudes de acceso a cada proveedor de relojes.
