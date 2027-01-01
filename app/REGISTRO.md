@@ -46,6 +46,7 @@ Aplicación nueva en React Native y Expo, que también se instala desde el naveg
 | Planificar la semana de cada deportista: biblioteca, sesión propia por fases, borrador, publicar, duplicar, copiar a otra semana o persona, competencia | Implementada y verificada (local) |
 | Planificar por vatios, ritmo, pulso y cadencia (valor o % del umbral); TSS, rTSS, sTSS y hrTSS previstos, ajuste de minutos y meta semanal | Implementada y verificada. Es una previsión desde los umbrales que escribe el entrenador; en `src/dominio/carga.ts` |
 | Plan nutricional desde un PDF con IA: borrador por día y comida, metas, avisos y valores estimados marcados | Implementada. Pantallas, permisos y publicación verificados con una lectura simulada; falta probar la lectura real, que necesita la llave de la IA |
+| Plan en PDF leído en el chat de Claude del nutricionista y pegado en la app, sin llave ni saldo | Implementada y activa. Recorrido completo verificado contra el servidor con datos ficticios |
 | Foto automática por comida: la elige la IA al leer el PDF o la app por nombre e ingredientes; el nutricionista puede cambiarla | Implementada y verificada con lectura simulada. Son 74 fotos de referencia en `src/dominio/platos.ts` |
 | Plan nutricional de cada deportista: metas, alergias, biblioteca, comida propia, porciones, copiar días, borrador, publicar | Implementada y verificada (local) |
 | PWA: instalar, abrir sin conexión y actualizarse sola conservando los datos | Implementada y verificada en Chromium; falta en iPhone y Android reales |

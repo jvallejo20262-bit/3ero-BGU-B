@@ -13,3 +13,26 @@ export function leerPlanPdf(r:any):Lectura{if(!r||typeof r!=='object'||r.es_plan
  const T=S.flat().filter(m=>m.nombre);if(!T.length)throw new Error('No se encontró ninguna comida en el PDF.');
  const q=r.metas??{},M={p:Math.round(num(q.proteina_g,600)??0),c:Math.round(num(q.carbohidratos_g,1500)??0),g:Math.round(num(q.grasas_g,400)??0),agua:num(q.agua_litros,12)??0};
  return{semana:S,metas:Object.values(M).some(Boolean)?M:null,nota:txt(r.nota,400),avisos,comidas:T.length,dias:S.filter(D=>D.some(m=>m.nombre)).length,estimadas:T.filter(m=>m.estimado).length}}
+/** La lectura dentro de la app usa la API de Anthropic y necesita una llave con saldo (servidor/LEEME.md). Mientras no la haya, el PDF se lee en el chat de Claude del nutricionista. */
+export const LECTURA_AUTOMATICA=false;
+/** Lo que el nutricionista pega en su chat de Claude junto con el PDF. */
+export const INSTRUCCIONES=`Te adjunto un plan de alimentación en PDF. Pásalo a una tabla semanal en JSON para mi app. Una persona comerá según el resultado, así que la fidelidad importa más que la presentación.
+
+Responde solo con un bloque de código JSON, completo y sin comentarios, con esta forma:
+{"es_plan":true,"comidas":[{"dias":["lunes","martes"],"momento":"desayuno","nombre":"Avena con banano","ingredientes":["Avena 60 g","Banano 1 unidad"],"indicaciones":null,"kcal":320,"proteina_g":11,"carbohidratos_g":58,"grasas_g":5,"valores":"estimados","foto":"avena"}],"metas":{"proteina_g":null,"carbohidratos_g":null,"grasas_g":null,"agua_litros":null},"nota":null,"avisos":[]}
+
+Reglas:
+- dias: lunes, martes, miercoles, jueves, viernes, sabado, domingo (sin tildes). Si un menú vale para varios días, pon una sola entrada con todos esos días. Si es un menú único sin días, aplícalo a los siete y dilo en avisos.
+- momento: desayuno, media_manana, almuerzo, media_tarde o cena. Ubica las demás comidas (preentreno, postentreno, colación nocturna) en el más cercano y di cuál era en indicaciones. Una entrada por día y momento.
+- Copia los alimentos y las cantidades tal como están escritos. No añadas, quites ni cambies alimentos. Si falta una cantidad, escribe el alimento sin cantidad.
+- Si hay opciones, usa la primera y copia las demás en indicaciones, empezando por "Otra opción:".
+- Si el PDF trae los valores nutricionales, cópialos y pon "documento" en valores. Si no, calcúlalos con los ingredientes y pon "estimados".
+- metas: solo lo que esté escrito como meta diaria; si no está, null. nota: recomendaciones generales, máximo 400 caracteres, o null.
+- avisos: lo que debo revisar, como texto ilegible o dudas.
+- No copies nombres, diagnósticos ni análisis.
+- Si el PDF no es un plan de alimentación, responde {"es_plan":false}.
+- foto: la clave que más se parezca al plato, o null si ninguna. Claves: ${Object.entries(FOTOS).map(([k,d])=>k===d?k:`${k} (${d})`).join('; ')}.`;
+/** Saca el plan de la respuesta pegada, aunque traiga texto alrededor o comillas cambiadas por el teléfono. */
+export function leerRespuesta(t:string):Lectura{const i=t.indexOf('{'),f=t.lastIndexOf('}');if(t.includes('"momento":"desayuno","nombre":"Avena con banano"')&&t.includes('Reglas:'))throw new Error('Pegaste las instrucciones. Falta copiar la respuesta de Claude.');if(i<0)throw new Error('Ese texto no tiene el plan. Copia la respuesta completa de Claude.');
+ const x=t.slice(i,f+1);for(const y of[x,x.replace(/[“”]/g,'"').replace(/\u00a0/g,' ').replace(/,\s*([}\]])/g,'$1')]){let r:unknown;try{r=JSON.parse(y)}catch{continue}return leerPlanPdf(r)}
+ throw new Error('La respuesta está incompleta o cambiada. Pide a Claude que la repita completa y cópiala de nuevo.')}

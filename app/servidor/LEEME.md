@@ -12,3 +12,4 @@ Solo datos ficticios hasta tener la revisión legal de menores y salud.
 
 La llave secreta nunca va en la app, en el repositorio ni en un chat.
 - `funciones/leer-plan` lee un plan nutricional en PDF con la IA de Anthropic. Necesita el secreto `ANTHROPIC_API_KEY` en Edge Functions > Secrets y saldo en esa cuenta; sin él, la app avisa que no está activada. Solo responde al nutricionista asignado, hasta 20 veces por día, y no guarda el archivo. El plan gratuito corta a los 150 segundos.
+  Mientras no haya saldo, `LECTURA_AUTOMATICA` en `src/dominio/pdf.ts` queda en `false`: el nutricionista copia las instrucciones, las usa con el PDF en su chat de Claude y pega la respuesta en la app. Con una llave válida y saldo, ponla en `true` y publica.
