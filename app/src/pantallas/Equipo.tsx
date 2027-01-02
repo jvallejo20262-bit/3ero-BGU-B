@@ -1,10 +1,10 @@
-import {EstadoEquipo,UltimosEquipo} from './Tablero.tsx';import {useState} from 'react';import {ScrollView,View} from 'react-native';
+import {EstadoEquipo,UltimosEquipo} from './Tablero.tsx';import {cambioTss} from '../dominio/rendimiento.ts';import {useState} from 'react';import {ScrollView,View} from 'react-native';
 import {useEspacio,Columnas,Avatar,Barra,Boton,BotonIcono,Campo,Etiqueta,Escudo,Fila,Foto,Hoja,Icono,Pantalla,Panel,Pestanas,Rejilla,T,Titulo,Toque,Vacio,avisar} from '../ui/base.tsx';import {C,F,R,useTema} from '../ui/tema.tsx';import * as A from '../estado/almacen.ts';import {useNav,type Rutas} from '../navegacion.ts';import type {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {Cabecera,NIVEL,alergenos,hiloDe,idNuevo,situacion} from './comunes.tsx';import {CrearPerfil,FilaPersona,GestionarPersona,Pendientes,Publicar,nombreRoles,pendientesDe} from './Perfiles.tsx';import {MOMENTOS} from '../datos/base.ts';import * as D from '../dominio/sesiones.ts';import {deporte} from '../dominio/deportes.ts';import {SENAL} from '../dominio/senales.ts';import {valido,legible} from '../dominio/color.ts';import {hoy,larga,semana,diaSemana,INICIAL,deIso,corta,entre,sumar} from '../dominio/fechas.ts';import type {Atleta,Rol} from '../dominio/tipos.ts';
 const may=(x:string)=>x[0]!.toUpperCase()+x.slice(1);
 type Aviso={k:string;a:Atleta;t:string;d:string;c:string;i:string};
 /* Cada aviso dice el dato que lo causa; nunca un diagnóstico. */
-function avisos(s:A.Estado,V:Atleta[]):Aviso[]{const h=hoy(),o:Aviso[]=[];for(const a of V){const c=A.cuerpo(s,a.id),L=A.sesionesDe(s,a.id),f=L.filter(x=>x.fecha<h&&x.fecha>=sumar(h,-7)&&!x.real),cc=D.cambioCarga(L,h);
+function avisos(s:A.Estado,V:Atleta[]):Aviso[]{const h=hoy(),o:Aviso[]=[];for(const a of V){const c=A.cuerpo(s,a.id),L=A.sesionesDe(s,a.id),f=L.filter(x=>x.fecha<h&&x.fecha>=sumar(h,-7)&&!x.real),cc=cambioTss(A.todasDe(s,a.id),A.umbralesDe(s,a.id),h);
  if(c.molestia>=4)o.push({k:`${a.id}|dolor|${h}`,a,t:`Dolor en ${c.zona.toLowerCase()}, ${c.molestia} de 10`,d:'Conversa antes de su próxima sesión.',c:C.alerta,i:'warn'});
  else if(c.nivel==='atencion'||c.nivel==='revisar')o.push({k:`${a.id}|senal|${h}`,a,t:`Fuera de su rango: ${c.fuera.map(x=>SENAL[x.clave].nombre.toLowerCase()).join(', ')||'dolor leve'}`,d:'Comparado con sus días anteriores.',c:C.aviso,i:'warn'});
  if(f.length>=2)o.push({k:`${a.id}|faltas|${h}`,a,t:`${f.length} sesiones sin registrar en 7 días`,d:'Pregunta si las hizo o si hay que ajustar.',c:C.aviso,i:'cal'});

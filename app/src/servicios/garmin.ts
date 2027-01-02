@@ -20,5 +20,5 @@ export const traer=(a:string,dias=30,va?:(n:number,de:number)=>void):Promise<Tra
   if(!sigue())break;const v=estado().actividades[d.act.id];if(v){cambiar(s=>({actividades:{...s.actividades,[v.id]:{...v,garmin:x.id}}}));continue}
   const con=new Set(Object.values(estado().actividades).map(y=>y.sesion)),act:Actividad={...d.act,nombre:x.nombre.trim()||d.act.nombre,garmin:x.id,sesion:propuesta(d.act,sesionesDe(estado(),a),id=>!con.has(id))};await Trazas.guardar(act.id,d.traza);if(!sigue())break;cambiar(s=>({actividades:{...s.actividades,[act.id]:act}}));nuevas++}
  ultimo=Date.now();return{nuevas,sinArchivo}})().finally(()=>{en=null});
-/** Al abrir la app y cada media hora mientras se usa. En silencio: si falla, se ve en Dispositivos. */
-export async function auto(a:string):Promise<number>{if(!S_||Date.now()-ultimo<30*6e4)return 0;ultimo=Date.now();try{const e=await verEstado(a);return e.conectado&&!e.rechazada?(await traer(a)).nuevas:0}catch{return 0}}
+/** Al abrir la app y cada diez minutos mientras se usa. En silencio: si falla, se ve en Dispositivos. */
+export async function auto(a:string):Promise<number>{if(!S_||Date.now()-ultimo<10*6e4)return 0;ultimo=Date.now();try{const e=await verEstado(a);return e.conectado&&!e.rechazada?(await traer(a)).nuevas:0}catch{return 0}}

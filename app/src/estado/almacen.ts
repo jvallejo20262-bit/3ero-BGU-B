@@ -1,6 +1,6 @@
 /* Estado local. Cada registro lleva deportista y fecha para poder enviarse luego al servidor sin chocar. */
 import {useSyncExternalStore} from 'react';import AsyncStorage from '@react-native-async-storage/async-storage';
-import type {Real,Rol,Bienestar,Sesion,Atleta,Plantilla,Comida,Umbrales} from '../dominio/tipos.ts';import {type Cuenta} from '../datos/base.ts';import {leer,resumen,CLAVES,type Lectura} from '../dominio/senales.ts';import {hoy} from '../dominio/fechas.ts';import {realDe,type Actividad} from '../dominio/actividad.ts';
+import type {Real,Rol,Bienestar,Sesion,Atleta,Plantilla,Comida,Umbrales} from '../dominio/tipos.ts';import {type Cuenta} from '../datos/base.ts';import {leer,resumen,CLAVES,type Lectura} from '../dominio/senales.ts';import {hoy} from '../dominio/fechas.ts';import {realDe,type Actividad} from '../dominio/actividad.ts';import {completar,estimar,type UmbralesE} from '../dominio/umbrales.ts';
 export type Mensaje={id?:string;de:string;texto:string;cuando:string};export type Grupo={id:string;nombre:string;atletas:string[]};
 export type Perfil=Cuenta&{creadoPor:string;estado:'invitado'|'activo';codigo?:string;vence?:string;clave?:{sal:string;huella:string};pausado?:boolean};
 export type Publicacion={id:string;autor:string;rol:string;fecha:string;foto:string;tipo:string;texto:string;cuando?:string};
@@ -27,12 +27,15 @@ export const profes=(s:Estado):Personal[]=>[...cuentas(s).filter(c=>!c.roles.inc
 export const nombreProfe=(s:Estado,id:string)=>profes(s).find(p=>p.id===id)?.nombre??'Sin asignar';
 export const nutriDe=(s:Estado,a?:string)=>s.nutri?a?s.nutri[a]??'':'':profes(s).find(p=>p.roles.includes('nutricionista')&&p.estado==='activo')?.id??'';
 const IND=new WeakMap<object,Map<string,Actividad[]>>();const unidas=(s:Estado,id:string):Actividad[]=>{let m=IND.get(s.actividades);if(!m){m=new Map();for(const x of Object.values(s.actividades))if(x.sesion){const l=m.get(x.sesion);if(l)l.push(x);else m.set(x.sesion,[x])}IND.set(s.actividades,m)}return m.get(id)??[]};export const archivosDe=unidas;
-const conReal=(s:Estado,x:Sesion):Sesion=>{const real=realDe(unidas(s,x.id),s.real[x.id],s.umbrales[x.atleta]);return real||x.id in s.real?{...x,real}:x};
+const EST=new WeakMap<object,Map<string,UmbralesE>>();/** Umbrales para medir lo hecho: los del entrenador y, donde falten, los estimados con sus archivos. */
+export const umbralesDe=(s:Estado,a:string):UmbralesE=>{let m=EST.get(s.actividades);if(!m)EST.set(s.actividades,m=new Map());let e=m.get(a);if(!e)m.set(a,e=estimar(Object.values(s.actividades).filter(x=>x.atleta===a)));return completar(s.umbrales[a],e)};
+/** Lo planificado y lo que se hizo por fuera del plan. */export const todasDe=(s:Estado,a:string):Sesion[]=>[...sesionesDe(s,a),...libresDe(s,a)];
+const conReal=(s:Estado,x:Sesion):Sesion=>{const real=realDe(unidas(s,x.id),s.real[x.id],umbralesDe(s,x.atleta));return real||x.id in s.real?{...x,real}:x};
 export const sesionesDe=(s:Estado,a:string):Sesion[]=>Object.values(s.sesiones).filter((x):x is Sesion=>!!x&&x.atleta===a).map(x=>conReal(s,x)).sort((x,y)=>x.fecha<y.fecha?-1:x.fecha>y.fecha?1:0);
 export const sesionPorId=(s:Estado,id:string):Sesion|undefined=>{const x=s.sesiones[id];return x?conReal(s,x):undefined};
 export const actividadesDe=(s:Estado,a:string):Actividad[]=>Object.values(s.actividades).filter(x=>x.atleta===a).sort((x,y)=>x.inicio<y.inicio?1:-1);
 /** Actividades que no están unidas a una sesión del plan, con forma de sesión para las estadísticas. */
-export const libresDe=(s:Estado,a:string):Sesion[]=>actividadesDe(s,a).filter(x=>!x.sesion||!s.sesiones[x.sesion]).map(x=>({id:x.id,atleta:a,fecha:x.fecha,nombre:x.nombre,tipo:'',deporte:x.deporte,min:0,km:0,rpe:0,bloques:[],real:realDe([x],null,s.umbrales[a])}));
+export const libresDe=(s:Estado,a:string):Sesion[]=>actividadesDe(s,a).filter(x=>!x.sesion||!s.sesiones[x.sesion]).map(x=>({id:x.id,atleta:a,fecha:x.fecha,nombre:x.nombre,tipo:'',deporte:x.deporte,min:0,km:0,rpe:0,bloques:[],real:realDe([x],null,umbralesDe(s,a))}));
 /** Comidas publicadas para un día. Un hueco tiene nombre vacío. */
 export const comidasDe=(s:Estado,a:string,f:string):Comida[]=>{const M=s.menus[`${a}|${f}`]??[];return M.some(m=>m.nombre)?M:[]};
 export const comidaHecha=(s:Estado,a:string,f:string,i:number)=>!!s.comidas[`${a}|${f}|${i}`];
