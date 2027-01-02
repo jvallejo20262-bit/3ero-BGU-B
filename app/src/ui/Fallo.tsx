@@ -1,0 +1,4 @@
+/* Si una pantalla falla, la app no se queda en blanco: lo dice y deja volver. Los datos guardados no se tocan. */
+import {Component,type ReactNode} from 'react';import {View} from 'react-native';import {Boton,T} from './base.tsx';import {C} from './tema.tsx';
+export class Fallo extends Component<{children:ReactNode},{e:boolean}>{state={e:false};static getDerivedStateFromError(){return{e:true}}componentDidCatch(x:unknown){console.error('pantalla',x)}
+ render(){return this.state.e?<View style={{flex:1,backgroundColor:C.fondo,alignItems:'center',justifyContent:'center',padding:24,gap:14}}><T v="titulo" s={{textAlign:'center'}}>Esta pantalla no se pudo abrir</T><T c={C.sec} s={{textAlign:'center',maxWidth:340}}>Tus datos siguen guardados. Vuelve al inicio y, si se repite, avisa a tu club.</T><Boton t="Volver al inicio" al={()=>{this.setState({e:false})}}/></View>:this.props.children}}
