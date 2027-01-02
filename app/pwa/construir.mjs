@@ -7,11 +7,11 @@ const MARCA='.hecho-por-construir';if(fs.existsSync(sal)){if(!fs.existsSync(path
 const js=path.join(tmp,'_expo/static/js/web'),[b]=fs.readdirSync(js).filter(f=>f.endsWith('.js'));let s=fs.readFileSync(path.join(js,b),'utf8');const A={};
 /* nombres cortos y planos: GitHub Pages ignora las carpetas que empiezan con guion bajo */
 for(const r of new Set([...s.matchAll(/"(\.\/assets\/[^"]+\.(?:webp|ttf|png))"/g)].map(m=>m[1]))){const o=path.join(tmp,r),f=path.basename(r).replace(/\.[0-9a-f]{32}(?=\.)/,'');if(/react-navigation/.test(r))continue;const d=fs.readFileSync(o);if(A[f]&&A[f]!==h(d))throw new Error('Nombre repetido: '+f);A[f]=h(d);fs.writeFileSync(path.join(sal,f),d);s=s.replaceAll(`"${r}"`,`"./${f}"`)}
-const pon=(f,d)=>{fs.writeFileSync(path.join(sal,f),d);A[f]=h(d)};pon('app.js',s);for(const f of['icono-192.png','icono-512.png','icono-mascara.png','apple-180.png','manifest.webmanifest','actualizar.js'])pon(f,fs.readFileSync(path.join(raiz,'pwa',f)));
+const pon=(f,d)=>{fs.writeFileSync(path.join(sal,f),d);A[f]=h(d)};pon('app.js',s);for(const f of['logo-192.png','logo-512.png','logo-mascara.png','logo-180.png','manifest.webmanifest','actualizar.js'])pon(f,fs.readFileSync(path.join(raiz,'pwa',f)));
 pon('index.html',`<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VRC Training</title>
 <meta name="description" content="Entrenamiento, nutrición y seguimiento del club."><meta name="robots" content="noindex"><meta name="theme-color" content="#080A0D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VRC Training"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icono-192.png"><link rel="apple-touch-icon" href="./apple-180.png">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./logo-192.png"><link rel="apple-touch-icon" href="./logo-180.png">
 <style>html,body{height:100%;background:#080A0D}body{margin:0;overflow:hidden}#root{display:flex;height:100%;flex:1}@media(hover:hover){[role=button],[role=tab]{transition:filter .12s}[role=button]:hover:not([aria-disabled=true]),[role=tab]:hover{filter:brightness(1.18)}}*{scrollbar-color:#3A404B transparent;scrollbar-width:thin}</style></head>
 <body><noscript>Activa JavaScript para usar VRC Training.</noscript><div id="root"></div><script src="./app.js?v=${A['app.js']}" defer></script><script src="./actualizar.js" defer></script></body></html>
 `);
