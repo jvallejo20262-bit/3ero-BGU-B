@@ -12,7 +12,7 @@ pon('index.html',`<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VRC Training</title>
 <meta name="description" content="Entrenamiento, nutrición y seguimiento del club."><meta name="robots" content="noindex"><meta name="theme-color" content="#080A0D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VRC Training"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icono-192.png"><link rel="apple-touch-icon" href="./apple-180.png">
-<style>html,body{height:100%;background:#080A0D}body{margin:0;overflow:hidden}#root{display:flex;height:100%;flex:1}</style></head>
+<style>html,body{height:100%;background:#080A0D}body{margin:0;overflow:hidden}#root{display:flex;height:100%;flex:1}@media(hover:hover){[role=button],[role=tab]{transition:filter .12s}[role=button]:hover:not([aria-disabled=true]),[role=tab]:hover{filter:brightness(1.18)}}*{scrollbar-color:#3A404B transparent;scrollbar-width:thin}</style></head>
 <body><noscript>Activa JavaScript para usar VRC Training.</noscript><div id="root"></div><script src="./app.js?v=${A['app.js']}" defer></script><script src="./actualizar.js" defer></script></body></html>
 `);
 const v=h(JSON.stringify(A));fs.writeFileSync(path.join(sal,'sw.js'),fs.readFileSync(path.join(raiz,'pwa/sw.js'),'utf8').replace('__VERSION__',v).replace('__ARCHIVOS__',JSON.stringify(A)));console.log('Versión',v,Object.keys(A).length,'archivos');
