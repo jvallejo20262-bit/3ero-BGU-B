@@ -3,7 +3,7 @@
 Solo datos ficticios hasta tener la revisión legal de menores y salud.
 
 - Proyecto **VRC Training**, plan gratuito, región us-east-1. Supabase puede pausar un proyecto gratuito sin uso durante una semana; se reactiva desde su panel.
-- `migraciones/` ya está aplicado en orden (0001 a 0009). Un cambio es siempre un archivo nuevo.
+- `migraciones/` ya está aplicado en orden (0001 a 0011). Un cambio es siempre un archivo nuevo.
 - `funciones/activar` crea la cuenta cuando el código es válido. No pide sesión porque quien la llama aún no tiene cuenta: la base de datos comprueba el código.
 - `publico.json` tiene la dirección y la llave **pública**; `npm run pwa` las usa. Con `node pwa/construir.mjs carpeta --local` sale una versión sin servidor.
 - Para fundar un club hace falta un código de un solo uso; se guarda solo su huella, en `privado.fundacion`.

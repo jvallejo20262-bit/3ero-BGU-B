@@ -9,7 +9,7 @@ export function Acceso(){const[i,si]=useState(0),[correo,sc]=useState(''),[clave
  const E=ESCENAS[i]!;
  return<View style={{flex:1,backgroundColor:C.fondo}}>
   <View style={ancho?{position:'absolute',left:'40%',right:0,top:0,bottom:0}:{position:'absolute',left:0,right:0,top:0,height:height*(bajo?.42:.49)}}><Animated.View key={i} entering={FadeIn.duration(900)} exiting={FadeOut.duration(900)} style={[StyleSheet.absoluteFill,{overflow:'hidden'}]}><Foto k={E[0]} pos={E[2]} s={{flex:1,transform:[{scale:E[3]}],transformOrigin:E[4]}}/></Animated.View>
-   <LinearGradient colors={ancho?[C.fondo,'#080A0D00']:['#080A0D8C','#080A0D00','#080A0D00',C.fondo]} locations={ancho?[0,.5]:[0,.25,.5,1]} start={{x:0,y:0}} end={ancho?{x:1,y:0}:{x:0,y:1}} style={StyleSheet.absoluteFill}/></View>
+   <LinearGradient colors={ancho?[C.fondo,'#07080900']:['#0708098C','#07080900','#07080900',C.fondo]} locations={ancho?[0,.5]:[0,.25,.5,1]} start={{x:0,y:0}} end={ancho?{x:1,y:0}:{x:0,y:1}} style={StyleSheet.absoluteFill}/></View>
   <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined} style={{flex:1}}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{flexGrow:1,justifyContent:'space-between',paddingTop:in_.top+18,paddingBottom:in_.bottom+18,paddingHorizontal:ancho?'6%':20,gap:24}}>
    <Fila s={{justifyContent:'space-between'}}><Fila g={10}><Logo s={40}/><View><T v="fuerte" s={{fontFamily:F.titulo,letterSpacing:-.2}}>VRC Training</T><T v="nota" c="#D5D9E0" s={{lineHeight:15}}>The Performance Ecosystem</T></View></Fila></Fila>
    <View style={{width:'100%',maxWidth:440,gap:bajo?12:16}}>

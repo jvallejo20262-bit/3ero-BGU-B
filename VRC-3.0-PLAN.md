@@ -54,3 +54,13 @@ Se mantiene. Un dato nuevo sigue siempre el mismo camino: tipo en la base de dat
 - Base de datos: `0009_respaldo_y_cuenta.sql`, solo añade.
 - Primera copia comprobada: 159 registros, 135 recorridos y 2 fotos, iguales antes y después de las pruebas.
 - Pruebas automáticas de permisos, copias, recuperación y borrado; recorrido completo con un club ficticio en el servidor real, ya eliminado.
+
+### Fases 2 y 3, 2 de enero de 2027
+- Base de datos: `0010_deportista.sql` y `0011_fotos_ejercicio.sql`, solo añaden tipos de registro y la tabla de fotos privadas.
+- Diseño: paleta grafito neutra y validada con daltonismo; inicio con portada sin caja, tarjetas que cada persona ordena u oculta, accesos rápidos y guía de datos que faltan.
+- Recuperación: sueño, energía, estrés, cansancio, dolor, pulso y variabilidad. Índice de 0 a 100: 50 es el día normal de la persona, 20 puntos por desviación típica, promedio simple de 3 o más señales con 7 días previos. Sin esos datos no hay número.
+- Entrenamiento: actividad manual, sesión guiada con cronómetro, comentarios con respuesta del entrenador y biblioteca de 38 ejercicios ampliable por el club.
+- Nutrición: registro de comidas con foto privada, comentarios del nutricionista, historial de agua, lista de compras desde el plan y composición corporal con permisos.
+- Rendimiento por disciplina: marcas (reloj), FTP por mes (95 % de 20 min), W/kg, SWOLF, metros por brazada, volumen y Epley en fuerza, comparación de periodos e informe CSV.
+- Race Center: fases orientativas, lista de equipo, resultado y estimación de Riegel con rango y aviso cuando la distancia es lejana.
+- Comprobado en el servidor real con un club ficticio, ya eliminado. Quedaron los mismos 159 registros, 135 recorridos y 2 fotos.

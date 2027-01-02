@@ -1,0 +1,2 @@
+import {View} from 'react-native';import {BotonIcono,Fila,T} from '../ui/base.tsx';import {C} from '../ui/tema.tsx';import {useNav} from '../navegacion.ts';
+export const Volver=({t,sub,extra}:{t:string;sub?:string;extra?:React.ReactNode})=>{const n=useNav();return<Fila g={4} s={{marginLeft:-10}}><BotonIcono i="back" t="Volver" al={()=>n.goBack()}/><View style={{flex:1}}><T v="titulo" numberOfLines={2}>{t}</T>{sub?<T v="nota" c={C.sec}>{sub}</T>:null}</View>{extra}</Fila>};

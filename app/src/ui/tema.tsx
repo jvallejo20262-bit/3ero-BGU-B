@@ -1,6 +1,6 @@
 import {createContext,useContext,type ReactNode} from 'react';import {Platform,type TextStyle} from 'react-native';import {legible,tinta,mezcla} from '../dominio/color.ts';import {useEstado} from '../estado/almacen.ts';
 /* Fuente única de estilo. Ninguna pantalla escribe colores ni tamaños sueltos. */
-export const C={fondo:'#080A0D',fondo2:'#101319',sup:'#191D25',sup2:'#242A35',linea:'#2B323E',gris:'#454E5D',vrc:'#FF572E',bien:'#B7F36B',info:'#6195FF',aviso:'#FFB547',alerta:'#FF5252',texto:'#F6F7FA',sec:'#A0A7B3',negro:'#080A0D'};
+export const C={fondo:'#070809',fondo2:'#0F1012',sup:'#17191C',sup2:'#24272B',linea:'#2D3035',gris:'#4D5259',vrc:'#FF572E',bien:'#B7F36B',info:'#6195FF',aviso:'#FFB547',alerta:'#FF5252',texto:'#F6F7FA',sec:'#A4A8AE',negro:'#070809'};
 /* gráficas: comprobados juntos sobre C.sup, también con daltonismo */
 export const G={cond:'#6195FF',fat:'#E0609A',forma:'#C98A1E',carrera:'#FF572E',bici:'#3F86E8',nado:'#1FA88A',otro:'#9A7BE0'};
 export const E={xs:4,s:8,m:12,l:16,xl:24,xxl:32},R={s:8,m:14,l:22},ms={toque:150,cambio:260,celebra:900};

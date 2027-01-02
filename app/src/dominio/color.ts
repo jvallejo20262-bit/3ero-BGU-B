@@ -6,4 +6,4 @@ export const valido=(h:string)=>/^#[0-9a-f]{6}$/i.test(h);
 export const mezcla=(a:string,b:string,t:number)=>{const A=rgb(a),B=rgb(b);return hex(A.map((v,i)=>v+(B[i]!-v)*t))};
 /** Aclara el color hasta llegar a 4,5:1 sobre el fondo. */
 export function legible(h:string,fondo:string){let c=valido(h)?h:'#FF572E';for(let i=0;i<20&&contraste(c,fondo)<4.5;i++)c=mezcla(c,'#FFFFFF',.1);return c}
-export const tinta=(h:string)=>contraste(h,'#080A0D')>=contraste(h,'#F6F7FA')?'#080A0D':'#F6F7FA';
+export const tinta=(h:string)=>contraste(h,'#070809')>=contraste(h,'#F6F7FA')?'#070809':'#F6F7FA';
