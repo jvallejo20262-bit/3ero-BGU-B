@@ -1,11 +1,11 @@
 /* Acceso y perfiles con Supabase. La llave pública puede ir en la app: los permisos los decide la base de datos.
    Pendiente: guardar la sesión en el llavero del teléfono y no en el almacenamiento general. */
-import AsyncStorage from '@react-native-async-storage/async-storage';import {createClient,type SupabaseClient} from '@supabase/supabase-js';import type {Acceso} from './acceso.ts';import {cambiar,estado,inicial,atletaVacio,type Perfil} from '../estado/almacen.ts';import type {Rol} from '../dominio/tipos.ts';import {edadEn,fechaNacimiento} from '../dominio/perfil.ts';import {hoy} from '../dominio/fechas.ts';import {sincronia} from './sincronia.ts';import {avisar} from '../ui/base.tsx';
+import AsyncStorage from '@react-native-async-storage/async-storage';import {createClient,type SupabaseClient} from '@supabase/supabase-js';import type {Acceso} from './acceso.ts';import {cambiar,estado,inicial,atletaVacio,type Perfil} from '../estado/almacen.ts';import type {Rol} from '../dominio/tipos.ts';import {edadEn,fechaNacimiento} from '../dominio/perfil.ts';import {hoy} from '../dominio/fechas.ts';import {sincronia} from './sincronia.ts';import {avisar} from '../ui/base.tsx';import * as Trazas from './trazas.ts';
 type Mio={club_id:string;portada?:string;club:string;color:string;rol:Rol;area:string|null;atleta_id:string|null};
-export function accesoServidor(url:string,llave:string):Acceso{const sb:SupabaseClient=createClient(url,llave,{auth:{storage:AsyncStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});let club='';
+export function accesoServidor(url:string,llave:string):Acceso{const sb:SupabaseClient=createClient(url,llave,{auth:{storage:AsyncStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});let club='';Trazas.conectar(sb,()=>club);
  const fallo=(e:{message:string}|null)=>{if(e)throw new Error(/fetch|network/i.test(e.message)?'No hay conexión con el servidor.':e.message)};
  /* los datos de otra persona nunca se mezclan en el mismo teléfono */
- const limpiar=(dueno:string|null)=>cambiar(()=>({...inicial(),dueno}));
+ const limpiar=(dueno:string|null)=>{void Trazas.vaciar();cambiar(()=>({...inicial(),dueno}))};
  /* si la app se abre sin señal, la sincronía arranca igual y reintenta sola */
  async function cargar(){try{return await traer()}catch(e){const u=estado().dueno;if(u&&estado().cuenta===u)sync.empezar(u);throw e}}
  async function traer(){const g=await sb.auth.getSession();if(g.error&&/fetch|network/i.test(g.error.message+g.error.name))throw new Error('No hay conexión con el servidor.');const user=g.data.session?.user;if(!user)return null;if(estado().dueno!==user.id)limpiar(user.id);const{data:M,error}=await sb.rpc('mi_club');fallo(error);const mios=(M as Mio[]);if(!mios.length){sync.parar();limpiar(null);return null}club=mios[0]!.club_id;const suyos=mios.filter(m=>m.club_id===club),roles=suyos.map(m=>m.rol),at=suyos.find(m=>m.atleta_id)?.atleta_id??undefined;

@@ -25,15 +25,15 @@ export const textoMetas=(p:Pick<Plantilla,'deporte'>,b:Bloque,U?:Umbrales)=>meta
 const IFZ:Record<'bici'|'carrera'|'nado',number[]>={bici:[0,.5,.66,.83,.98,1.13,1.35],carrera:[0,.7,.82,.91,.98,1.06,1.15],nado:[0,.75,.85,.92,.98,1.05,1.12]};
 /* puntos de referencia pulso/umbral → intensidad */
 const PUL:[number,number][]=[[.6,.35],[.7,.5],[.85,.7],[.9,.8],[.95,.9],[1,1],[1.06,1.12]];
-const interp=(x:number)=>{if(x<=PUL[0]![0])return PUL[0]![1];for(let i=1;i<PUL.length;i++){const[a,b]=PUL[i-1]!,[c,d]=PUL[i]!;if(x<=c)return b+(x-a)/(c-a)*(d-b)}return PUL.at(-1)![1]};
-const CORTE:Record<'bici'|'carrera'|'nado',number[]>={bici:[.555,.755,.905,1.055,1.205],carrera:[.775,.877,.943,1.005,1.1],nado:[.8,.885,.95,1.005,1.1]};
+export const interp=(x:number)=>{if(x<=PUL[0]![0])return PUL[0]![1];for(let i=1;i<PUL.length;i++){const[a,b]=PUL[i-1]!,[c,d]=PUL[i]!;if(x<=c)return b+(x-a)/(c-a)*(d-b)}return PUL.at(-1)![1]};
+export const CORTE:Record<'bici'|'carrera'|'nado',number[]>={bici:[.555,.755,.905,1.055,1.205],carrera:[.775,.877,.943,1.005,1.1],nado:[.8,.885,.95,1.005,1.1]};
 /** Intensidad de un bloque y de dónde sale. */
 export function intensidad(p:Pick<Plantilla,'deporte'>,b:Bloque,U:Umbrales):{f:number|null;por:TipoMeta|'zona'|null;falta:(keyof Umbrales)[]}{const d=depDe(p,b),falta:(keyof Umbrales)[]=[];if(!d)return{f:null,por:null,falta};const M=metasDe(p,b);
  for(const t of['vatios','ritmo','pulso'] as TipoMeta[]){const m=M.find(x=>x.t===t);if(!m)continue;const k=claveUmbral(t,d)!,u=U[k],E=extremos(m),r=(x:number)=>m.pct?x/100:t==='ritmo'?u!/x:x/u!;if(!m.pct&&!u){falta.push(k);continue}const x=E.map(r).reduce((a,c)=>a+c,0)/E.length;return{f:t==='pulso'?interp(x):x,por:t,falta}}
  return{f:IFZ[d][b.zona]||null,por:b.zona?'zona':null,falta}}
 export function zonaDe(p:Pick<Plantilla,'deporte'>,b:Bloque,U:Umbrales):number|null{const d=depDe(p,b),x=intensidad(p,b,U);if(!d||x.f==null||x.por==='zona')return null;const i=CORTE[d].findIndex(c=>x.f!<c);return i<0?6:i+1};
 /* TSS por hora según el esfuerzo percibido, para fuerza y tramos sin zona ni objetivo */
-const RPEH=[20,20,30,40,50,60,70,80,100,120,140];
+export const RPEH=[20,20,30,40,50,60,70,80,100,120,140];
 export type Carga={tss:number;nombre:string;partes:Partial<Record<'bici'|'carrera'|'nado'|'otro',number>>;falta:(keyof Umbrales)[]};
 /** TSS que resulta de los bloques. En bicicleta pesa más lo intenso (potencia normalizada); en natación la intensidad va al cubo. */
 export function calcular(p:Plantilla,U:Umbrales={}):Carga{const t={bici:0,carrera:0,nado:0,otro:0},bici={h:0,p4:0},falta=new Set<keyof Umbrales>();let pulso=0,otra=0;

@@ -7,7 +7,7 @@ export type Meta={t:TipoMeta;de:number;a:number;pct?:boolean};
 /** ftp en W, pulso en ppm, carrera en s/km, css en s/100 m */
 export type Umbrales={ftp?:number;pulso?:number;carrera?:number;css?:number};
 export type Plantilla={nombre:string;tipo:string;deporte:string;min:number;km:number;rpe:number;/** carga fijada a mano */tss?:number;bloques:Bloque[]};
-export type Real={min:number;km:number;rpe:number;/** el que da el reloj o la plataforma, si la persona lo anota */tss?:number;origen:'manual'|'ejemplo'};
+export type Real={min:number;km:number;rpe:number;/** el que da el reloj o la plataforma, si la persona lo anota */tss?:number;origen:'manual'|'ejemplo'|'archivo'};
 export type Sesion=Plantilla&{id:string;atleta:string;fecha:string;real?:Real};
 export type Comida={nombre:string;ingredientes:string[];kcal:number;p:number;c:number;g:number;foto:string|null;/** preparación u otras opciones */nota?:string;/** valores calculados por la IA al leer un PDF */estimado?:boolean};
 export type Clave='sueno'|'pulso'|'vfc'|'energia'|'estres';
